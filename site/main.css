@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#192f33;--text:#304347;--hint:#5a7173;--green:#086356;--deep:#064e44;--pale:#e7f4ee;--edge:#dce6e3;--warm:#b66034;--bg:#f6f9f8;--radius:14px;--nav:4.375rem;--bar:4.1rem}
 html{color:var(--ink);font:100%/1.6 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);scroll-padding-top:var(--nav)}
-body{margin:0}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 button,input{color:inherit;font:inherit;border:0;background:none;padding:0}
 button,a{cursor:pointer;touch-action:manipulation}
@@ -14,7 +14,7 @@ h2,h3,h4{font-weight:650;line-height:1.55}
 h2{font-size:1.42rem}
 h3{font-size:1.125rem}
 .ic{flex:none;display:inline-block;vertical-align:middle}
-.wrap{width:min(91%,1264px);margin:auto}
+.wrap{width:min(91%,1264px);margin-inline:auto}
 .skip,.fallback{position:fixed;top:-100px;left:8px}
 .skip:focus{top:6px;z-index:20;padding:.65rem 1rem;background:white}
 .mast,.bar{background:white;z-index:5}
@@ -51,7 +51,7 @@ h1{color:#123c35;letter-spacing:.029em;font-size:clamp(2.3rem,3.2vw,2.95rem);lin
 #searchOpen:hover{border-color:#8fb4ac}
 kbd{font: .78rem/1.4 Consolas,monospace;margin-left:auto;padding:0 .36rem;border:1px solid #d2deda;border-radius:4px;background:white}
 .heading{font-size:1.12rem;display:flex;gap:.7rem;font-weight:650;color:var(--green)}
-#main{min-height:55vh;padding-block:1.8rem 3rem;outline:none}
+#main{padding-block:1.8rem 3rem;outline:none}
 .layout{display:grid;grid-template-columns: minmax(216px,19%) minmax(0,1fr) minmax(274px,25%);gap:clamp(1.15rem,2vw,1.8rem);align-items:start}
 .wide{grid-template-columns:minmax(216px,19%) minmax(0,1fr)}
 .article{grid-template-columns:minmax(248px,22%) minmax(0,1fr)}
@@ -129,7 +129,7 @@ pre code{padding:0}
 .calls h3{justify-content:space-between;margin-bottom:.6rem}
 .pager{margin-top:2.3rem;border-top:1px solid var(--edge);padding:1.3rem 0 0;flex-wrap:wrap}
 .pager a{border-radius:6px;line-height:1.65}
-footer{color:var(--hint);border-top:1px solid var(--edge);font-size:.88rem;padding:1.25rem 0 1.75rem}
+footer{margin-top:auto;color:var(--hint);border-top:1px solid var(--edge);font-size:.88rem;padding:1.25rem 0 1.75rem}
 .sep{color:#98afa8;margin:0 .5rem}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:1px solid var(--edge);border-radius:16px;box-shadow:0 16px 65px #061e2340;padding:0;max-height:95dvh;color:var(--ink);width:min(90%,980px)}
