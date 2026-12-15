@@ -8,6 +8,7 @@ import base64
 import hashlib
 import json
 import re
+import sys
 import zipfile
 from pathlib import Path
 
@@ -19,6 +20,9 @@ REF = SKILL / 'references'
 ASSETS = SKILL / 'assets' / 'engineering'
 SITE = ROOT / 'site'
 ARCHIVE = ROOT / 'downloads' / 'grant-proposal-writer.zip'
+sys.path.insert(0, str(SKILL / 'scripts'))
+from chapters import chapters
+
 md = MarkdownIt('commonmark', {'html': False}).enable('table')
 
 
@@ -46,7 +50,7 @@ def article(title, body):
 
 def figures():
     out = []
-    rows = [r for r in source('diagram-library').splitlines() if r.startswith('| [0')]
+    rows = [r for r in source('diagram-library').splitlines() if re.match(r'^\| \[\d+ ', r)]
     for n, row in enumerate(rows, 1):
         _, first, usage, note, spec, _ = [s.strip() for s in row.split('|')]
         code = re.search(r'\((?:.*)/([a-z0-9-]+)\.json\)', spec)[1]
@@ -59,11 +63,7 @@ def figures():
 
 
 def catalog():
-    items = {}
-    items['prompts'] = [article(*t) for t in headings('prompts')]
-    items['texts'] = [article(a[3:], b) for a, b in headings('sections')]
-    items['figs'] = figures()
-    assert [len(x) for x in items.values()] == [17, 17, 8], 'Update chapter mappings before releasing'
+    items = dict(chapters=chapters(), figs=figures(), common=[article(*t) for t in headings('prompts')])
     items['examples'] = []
     for title, text in headings('paired-example'):
         # Preserve exact figure order and insert template references at captions.
@@ -73,6 +73,10 @@ def catalog():
             a['html'] += '<!--FIG:7-->'
         items['examples'].append(a)
     assert sum(a['html'].count('<!--FIG:') for a in items['examples']) == 7
+    example_names = [e['title'] for e in items['examples']]
+    for c in items['chapters']:
+        c['examples'] = [example_names.index(name) + 1 for name in c['examples']]
+        c['templates'] = [article(t['title'], t['text']) for t in c['templates']]
     items['style'] = [article(*t) for t in headings('house-style') + [headings('diagram-library')[1]] +
                       [headings('module-map')[-1]] + headings('writing')]
     items['how'] = [article(*t) for t in headings('figures')[1:]]
@@ -98,19 +102,25 @@ def pack():
 
 def github_view(data):
     base = ASSETS.relative_to(ROOT).as_posix()
-    body = ['# 基金本子撰写与绘图', '按研究内容、研究方案（技术路线）和创新点查阅图文提示词。文中的研究场景均为示范。',
-            '[提示词](#提示词) · [写作模板](#写作模板) · [可编辑配图](#可编辑配图) · [同题示范](skills/grant-proposal-writer/references/paired-example.md) · [风格指南](skills/grant-proposal-writer/references/house-style.md)', '## 提示词']
-    for title, content in headings('prompts'):
-        body.append(f'### {title}\n\n{content}')
-    body.append('## 写作模板')
-    for title, content in headings('sections'):
-        body.append(f'<details>\n<summary>{title}</summary>\n\n{content}\n\n</details>')
-    body.append('## 可编辑配图')
-    for d in data['figs']:
-        path = base + '/' + d['id']
-        body.append(f"### {d['id'][:2]} {d['title']}\n\n{d['note']}\n\n"
-                    f"[PPT 源文件]({path}.pptx) · [高清 PNG]({path}.png) · [布局参数]({path}.json)\n\n"
-                    f"<img src=\"{path}.png\" alt=\"{d['title']}\" width=\"600\">")
+    skill_path = SKILL.relative_to(ROOT).as_posix()
+    body = ['# 基金本子撰写与绘图',
+            '选择申请书中的一节，展开阅读写作提示词和配图，或点击章节名称打开该节完整模板。目录只用于查找，实际标题和顺序以当次申报书为准。',
+            f'[同题图文示范]({skill_path}/references/paired-example.md) · [行文风格]({skill_path}/references/house-style.md) · [跨章节提示词]({skill_path}/references/prompts.md)']
+    current = None
+    for c in data['chapters']:
+        if current != c['group']:
+            current = c['group']
+            body.append('## ' + current)
+        path = skill_path + '/' + c['file']
+        body.append(f"### [{c['title']}]({path})\n\n{c['purpose']}")
+        parts = [f"**参考材料**　{c['inputs']}", '**写作提示词**\n\n'+c['writing'],
+                 f"[查看本节写作模板]({path})"]
+        for d in c['drawings']:
+            basefile = base + '/' + d['fig']
+            parts.append(f"**绘图提示词 · {d['title']}**\n\n{d['text']}\n\n"
+                         f"[可编辑 PPT]({basefile}.pptx) · [预览 PNG]({basefile}.png) · [布局 JSON]({basefile}.json)")
+        label = '写作提示词' + ('与配图' if c['drawings'] else '')
+        body.append(f'<details>\n<summary>{label}</summary>\n\n' + '\n\n'.join(parts)+'\n\n</details>')
     put(ROOT / 'LIBRARY.md', '\n\n'.join(body) + '\n')
 
 
@@ -123,6 +133,7 @@ def embedded(path):
 def offline(dest):
     # The same app and original PowerPoint previews also work without a web server.
     text = (ROOT / 'index.html').read_text(encoding='utf-8')
+    text = re.sub(r'(site/[a-z]+\.(?:css|js))\?chapters"', r'\1"', text)
     files = {f.relative_to(ROOT).as_posix(): embedded(f) for f in [ARCHIVE, *ASSETS.glob('*')] if f.is_file()}
     css = (SITE / 'main.css').read_text(encoding='utf-8')
     text = text.replace('<link rel="stylesheet" href="site/main.css">', '<style>' + css + '</style>')

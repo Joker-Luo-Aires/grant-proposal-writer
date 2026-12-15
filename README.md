@@ -2,19 +2,23 @@
 
 **[打开在线模板库](https://joker-luo-aires.github.io/grant-proposal-writer/)**　·　[下载 Skill 压缩包](https://joker-luo-aires.github.io/grant-proposal-writer/downloads/grant-proposal-writer.zip)　·　[在 GitHub 直接阅读](LIBRARY.md)
 
-用于撰写中文科研项目申请书。围绕同一课题，把研究内容、研究方案和创新点分别写清楚，并配套制作可编辑的 PowerPoint 插图。适配用户提供的申报提纲，不包含专家评审和评分。
+按申请书目录选择章节。点击章节名称可查看对应的写作提示词、参考材料、段落模板和配图。需要直接使用时，点击目录行右侧的复制图标即可。实际标题、编号、顺序与篇幅遵循当次申报提纲。仅做科研项目申请书的撰写、改写和配图，不提供专家评审或打分。
 
-[![网页中的章节、提示词与配套 PowerPoint 预览](site/preview.jpg)](https://joker-luo-aires.github.io/grant-proposal-writer/)
+[![Grant Proposal Writer 的申请书章节目录](site/preview.jpg)](https://joker-luo-aires.github.io/grant-proposal-writer/)
 
-## 从哪一节开始
+## 申请书目录
 
-| 章节 | 文字写什么 | 配套示例 |
-| --- | --- | --- |
-| [研究内容](https://joker-luo-aires.github.io/grant-proposal-writer/#prompts/content) | 拆分研究问题，说明各项之间的联系与产出 | [研究内容逻辑图](skills/grant-proposal-writer/assets/engineering/01-logic.pptx) |
-| [研究方案（技术路线）](https://joker-luo-aires.github.io/grant-proposal-writer/#prompts/plan) | 展开输入、处理、对照与检验依据 | [总体技术路线图](skills/grant-proposal-writer/assets/engineering/02-plan.pptx) |
-| [创新点](https://joker-luo-aires.github.io/grant-proposal-writer/#prompts/innovation) | 比较已有局限与关键改变，给出新增判断及证据 | [创新点对比图](skills/grant-proposal-writer/assets/engineering/08-innovation.pptx) |
+| 分组 | 选用章节 |
+| --- | --- |
+| 项目概况 | [项目名称](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/title) · [摘要与关键词](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/abstract) |
+| 立项依据 | [立项依据](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/background) · [研究背景与意义](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/significance) · [国内外研究现状](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/review) · [科学假说与研究思路](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/hypothesis) · [参考文献](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/references) |
+| 研究内容与方案 | [关键科学问题](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/questions) · [研究目标](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/goals) · [研究内容](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/content) · [研究方案（技术路线）](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/plan) · [特色与创新点](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/innovation) · [年度研究计划](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/schedule) · [预期成果](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/outcomes) |
+| 研究基础与条件 | [研究基础](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/basis) · [可行性分析与风险应对](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/feasibility) · [工作条件](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/conditions) · [在研与结题项目](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/projects) |
+| 补充说明 | [经费预算说明](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/budget) · [其他需要说明的情况](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/notes) |
 
-模板库含 [17 条提示词](skills/grant-proposal-writer/references/prompts.md)、[17 组分节写法](skills/grant-proposal-writer/references/sections.md) 和 [8 套可编辑配图](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all)。按 `/` 搜索，点击图可放大、下载 PPTX、PNG 或布局 JSON。网页在浏览器中完成查询和复制，不收集申请书材料。
+[20 个章节入口](skills/grant-proposal-writer/SKILL.md)共含 20 条写作提示词、30 组写作模板和 12 条绘图提示词。另有 [9 套可编辑 PPT](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all) 和 [跨章节通用提示词](https://joker-luo-aires.github.io/grant-proposal-writer/#guide/5)。按 `/` 可搜索章节和常用名称。搜索与复制在浏览器内完成，无需上传材料。
+
+合并栏目可组合使用对应章节。例如，“研究基础与可行性分析”先选研究基础整理前期证据，再用可行性分析与风险应对说明关键步骤和备选方案，沿用原表单标题。
 
 ## 在 Codex 中使用
 
@@ -22,7 +26,7 @@
 2. 在新会话中提供申请书提纲和研究材料，指定要写的章节。可参考下面两条指令。
 
 ```text
-用 $grant-proposal-writer 撰写研究内容。先总述各项联系，再按题目分别写出待研究关系、阶段结果和后续用途。
+用 $grant-proposal-writer 只修改研究内容，保留其余章节原文。先总述各项联系，再按题目分别写出待研究关系、阶段结果和后续用途。
 ```
 
 ```text
@@ -31,13 +35,24 @@
 
 [图文示范](https://joker-luo-aires.github.io/grant-proposal-writer/#examples/1) 使用虚构课题。使用时请替换研究对象、证据和已确认的条件，核对当次申报要求。不要将示例当作已有成果。
 
+## 按章节查提示词
+
+在仓库根目录运行以下命令。只查模板使用 Python 标准库，不会启动 PowerPoint 或生成文件。
+
+```shell
+python skills/grant-proposal-writer/scripts/grant_figure.py --list
+python skills/grant-proposal-writer/scripts/grant_figure.py 摘要 --prompt 文字
+python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --prompt 图文
+python skills/grant-proposal-writer/scripts/grant_figure.py 创新点 --template
+```
+
 ## 本地绘图
 
 所有项目插图先制作为原生可编辑 PPTX，由 PowerPoint 逐页导出高清 PNG，再将同一批 PNG 嵌入 Word。禁止直接用 AI 生成插图。这里只做图文撰写辅助。绘图脚本依赖 Windows 桌面版 PowerPoint、PowerShell 和 Python 3.10 以上版本。仅浏览模板库不需要这些软件。
 
 ```powershell
 python -m pip install python-pptx python-docx Pillow
-python skills/grant-proposal-writer/scripts/grant_figure.py 创新点 --prompt 图文
+python skills/grant-proposal-writer/scripts/grant_figure.py 年度研究计划 local/schedule
 python skills/grant-proposal-writer/scripts/grant_figure.py 三类示例 local/demo
 ```
 
@@ -45,7 +60,7 @@ python skills/grant-proposal-writer/scripts/grant_figure.py 三类示例 local/d
 
 ## 维护网页
 
-下载完整仓库后可直接打开 `index.html`。网页无需服务器或外部字体。模板正文维护在 `skills/grant-proposal-writer/references/`，配图源文件位于 `assets/engineering/`。在仓库根目录执行以下命令更新网页索引、GitHub 阅读版和安装包。
+下载完整仓库后可直接打开 `index.html`。网页无需服务器或外部字体。[Skill 入口表](skills/grant-proposal-writer/SKILL.md)决定分组和显示顺序，章节内容维护在 [references/chapters](skills/grant-proposal-writer/references/chapters)，每节的绘图提示词直接指向 [配图文件](skills/grant-proposal-writer/assets/engineering)。命令行和网站共用同一份章节内容。在仓库根目录执行以下命令更新网页索引、GitHub 阅读版和安装包。
 
 ```shell
 python -m pip install -r tools/requirements.txt
@@ -53,8 +68,8 @@ python tools/build.py --offline offline.html
 python tools/verify.py
 ```
 
-可选的 `offline.html` 内嵌样图与下载文件，适合单文件离线使用。修改条目数量或顺序时需同步调整 `site/app.js` 的章节映射。GitHub Pages 从 `main` 分支根目录提供网页。提交前核对模板内容、文件元数据和压缩包，勿加入真实申请材料或私人资料。
+可选的 `offline.html` 内嵌样图与下载文件，适合单文件离线使用。保留章节文件名中的英文标识，确保已分享的链接继续有效。GitHub Pages 从 `main` 分支根目录提供网页。提交前核对模板内容、文件元数据和压缩包，勿加入真实申请材料或私人资料。
 
 ## 来源说明
 
-方法参考 researchwrite、[Zenine / nsfc-writing](https://github.com/Zenine/nsfc-writing)（原作 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，改写了科学问题与章节组织方法）、[ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) 及 [nsfc-figure](https://github.com/njzjz/nsfc-agent-skills)。界面图标使用 [Lucide](https://lucide.dev/)，许可见 [lucide-LICENSE.txt](site/lucide-LICENSE.txt)。
+方法参考 researchwrite、[Zenine / nsfc-writing](https://github.com/Zenine/nsfc-writing)（原作 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，改写了科学问题与章节组织方法）、[ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX/blob/main/skills/README.md) 的分节协作、[nsfc-write](https://github.com/njzjz/nsfc-agent-skills/blob/master/nsfc-write/SKILL.md) 的提纲组织及 [nsfc-figure](https://github.com/njzjz/nsfc-agent-skills)。界面图标使用 [Lucide](https://lucide.dev/)，许可见 [lucide-LICENSE.txt](site/lucide-LICENSE.txt)。

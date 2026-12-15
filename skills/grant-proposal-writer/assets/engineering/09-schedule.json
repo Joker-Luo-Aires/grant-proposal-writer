@@ -1,0 +1,10 @@
+{
+  "periods": ["阶段一", "阶段二", "阶段三", "阶段四"],
+  "tasks": [
+    {"name": "核对同步标记与流量记录", "start": 1, "end": 1, "tone": "blue"},
+    {"name": "构建等样本量工况组", "start": 1, "end": 2, "tone": "blue"},
+    {"name": "开展校时与工况交叉对照", "start": 2, "end": 3},
+    {"name": "分析两因素的交互作用", "start": 3, "end": 4},
+    {"name": "用独立批次检验适用范围", "start": 4, "end": 4, "tone": "amber"}
+  ]
+}

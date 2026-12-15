@@ -1,4 +1,4 @@
-"""科研本子配图。研究内容 / 研究方案（技术路线） / 创新点。保存可编辑 PPTX 后用 PowerPoint 导出，再将 PNG 嵌入 Word。"""
+"""按申请书章节查提示词和文字模板。制图时由可编辑 PPTX 导出 PNG，再将 PNG 嵌入 Word。"""
 import argparse
 import hashlib
 import io
@@ -10,21 +10,10 @@ import sys
 import zipfile
 from xml.etree import ElementTree as ET
 
-ROOT=Path(__file__).resolve().parents[1]
-CHAPTERS={'研究内容': ('01-logic','研究目标与研究内容的对应关系'),
-          '研究方案（技术路线）': ('02-plan','总体研究方案与技术路线'),
-          '创新点': ('08-innovation','已有方法与拟议方法的区别及检验依据')}
-ALIASES={'研究方案':'研究方案（技术路线）','技术路线':'研究方案（技术路线）',
-         '研究方案(技术路线)':'研究方案（技术路线）','特色与创新':'创新点'}
-def name(x):return ALIASES.get(x,x)
-def prompt(key,mode):
-    raw=(ROOT/'references/prompts.md').read_text(encoding='utf8')
-    sections=dict(x.split('\n',1) for x in raw.split('\n## ')[1:])
-    for prefix,common in [('文字','文字总提示词'),('绘图','绘图总提示词')]:
-        if mode in (prefix,'图文'):
-            print('【'+prefix+' · '+key+'】')
-            print(sections[common].strip(),'\n')
-            print(sections[prefix+' · '+key].strip(),'\n')
+from chapters import COMBINED, ROOT, chapters, display, select
+
+DEMO_TITLES = {'content':'研究目标与研究内容的对应关系', 'plan':'总体研究方案与技术路线',
+               'innovation':'已有方法与拟议方法的区别及检验依据'}
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -157,10 +146,23 @@ def embed(word,out,files,captions,mm):
     return changes
 
 def run(a):
-    src=name(a.source)
-    if a.prompt:
-        if src not in CHAPTERS:raise ValueError('Use one of '+', '.join(CHAPTERS))
-        prompt(src,a.prompt)
+    items = chapters()
+    if a.list:
+        for c in items:
+            print(c['number'], c['group'], '·', c['title'], ' '.join(d['fig'] for d in c['drawings']))
+        return
+    src = a.source
+    if not src:
+        raise ValueError('请指定章节、JSON 或 PPTX 文件。使用 --list 查看章节。')
+    chapter = select(items, src)
+    if a.prompt or a.template:
+        if src in COMBINED:
+            for key in COMBINED[src]:
+                display(select(items, key), a.prompt, a.template)
+            return
+        if not chapter:
+            raise ValueError('未找到对应章节，请用 --list 查看章节。')
+        display(chapter, a.prompt, a.template)
         return
     if not a.prefix:raise ValueError('Provide output prefix without extension')
     stem=a.prefix.resolve()
@@ -178,10 +180,12 @@ def run(a):
         total=len(counts)
         caps=['']*total if word else [f'图{i+1}　{deck.stem}' for i in range(total)]
     else:
-        if src in CHAPTERS or src=='三类示例':
-            data=list(CHAPTERS.values()) if src=='三类示例' else [CHAPTERS[src]]
-            files=[ROOT/'assets/engineering'/(n+'.json') for n,_ in data]
-            caps=[f'图{i}　{c}' for i,(_,c) in enumerate(data,1)]
+        if chapter or src=='三类示例':
+            chosen = [select(items, k) for k in DEMO_TITLES] if src=='三类示例' else [chapter]
+            if any(not c['drawings'] for c in chosen):
+                raise ValueError('本节未预设配图。请提供本地可编辑 PPTX 或布局 JSON。')
+            files=[ROOT/'assets/engineering'/(c['drawings'][0]['fig']+'.json') for c in chosen]
+            caps=[f'图{i}　'+DEMO_TITLES.get(c['id'], c['drawings'][0]['title']) for i,c in enumerate(chosen,1)]
         else:
             files=[source.resolve()]
             if source.suffix.lower()!='.json':raise ValueError('Expected a topic, JSON template or .pptx')
@@ -218,7 +222,9 @@ def run(a):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('source',help='研究内容 | 研究方案（技术路线） | 创新点 | 三类示例 | JSON | 已编辑.pptx')
+    ap.add_argument('--list',action='store_true',help='按章节列出提示词与配图')
+    ap.add_argument('--template',action='store_true',help='显示本章写作模板，不制图')
+    ap.add_argument('source',nargs='?',help='章节名或编号 | 三类示例 | JSON | 已编辑.pptx')
     ap.add_argument('prefix',type=Path,nargs='?',help='新输出前缀')
     ap.add_argument('--prompt',choices=('文字','绘图','图文'),help='显示本章实际提示词，不制图')
     ap.add_argument('--word',type=Path,help='含 [[图1]] 等独立占位段落的副本，或此前生成的 Word')
@@ -229,4 +235,4 @@ if __name__=='__main__':
     ap.add_argument('--font')
     ap.add_argument('--bold')
     try:run(ap.parse_args())
-    except Exception as e:sys.exit('未完成配图流程。'+str(e))
+    except Exception as e:sys.exit('未完成。'+str(e))

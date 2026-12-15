@@ -1,27 +1,45 @@
 ---
 name: grant-proposal-writer
-description: "通用中文科研基金与项目申请书（本子）撰写、改写和配图。适用于国自然、省市基金及其他科研申报中的摘要、立项依据、科学问题、研究内容、研究方案（技术路线）、创新点、研究基础。绘图必须先制作可编辑 PPT，再导出 PNG 插入 Word。按章节目的、材料和篇幅组织，不按资助类别分写作风格。仅做撰写和绘图，不用于专家评审、打分、期刊论文或招投标。"
+description: "通用中文科研基金与项目申请书（本子）撰写、改写和配图。适用于国自然、省市基金及其他科研申报中的题名、摘要、立项依据、科学问题、目标、研究内容、研究方案（技术路线）、创新点、年度计划、预期成果、研究基础与条件等章节。绘图必须先制作可编辑 PPT，再导出 PNG 插入 Word。按章节目的、材料和篇幅组织，不按资助类别分写作风格。仅做撰写和绘图，不用于专家评审、打分、期刊论文或招投标。"
 ---
 
 # 通用科研本子撰写与绘图
 
 默认用中文，只交付本次要求的正文或图。所有基金共用一套行文和绘图原则。资助方、地区、年度与项目类别仅用于核实相应申报要求，不据此选择语气、篇幅、层级、任务数量或图形。申请人明确要求仿照某段或某图时，针对其实际结构处理。
 
-## 三个核心入口
+## 按申请书章节选用
 
-撰写与绘图按相同章节检索 [成对提示词](references/prompts.md)。先读相应总提示词，再读同名章节的文字或绘图条目。只写文字时不启动制图。仅问提示词时直接展示。三类可独立调用，也能围绕同一问题联合撰写。
+先定位用户要写的栏目，打开表中对应文件。每节自带所需材料、可直接复制的写作提示词和段落模板，有配图时同页给出绘图提示词、PPT 源文件与预览。只取本次需要的部分。问提示词时直接给对应原文，要求写作时按材料落实，不输出提示词本身。
 
-| 章节 | 文字要回答 | 图要画清 | 句式及首选示例 |
-|---|---|---|---|
-| 研究内容 | 研究哪几项关系，各项产出怎样衔接 | 目标、任务、子题、依赖与阶段结果 | 09–11，图样 01 |
-| 研究方案（技术路线） | 每项如何实施，依据什么作出判断 | 输入、处理、变量、对照、输出和验证 | 12–14，图样 02，可展开 04、05、07 |
-| 创新点 | 改变了已有做法的哪一环，新增何种可检验判断 | 同条件下比较已有局限、拟议改变、新能力和检验依据 | 15，图样 08 |
+| 目录分组 | 打开章节 | 本节任务 |
+|---|---|---|
+| 项目概况 | [项目名称](references/chapters/01-title.md) | 用最少的限定词说清对象、核心关系和研究边界。 |
+| 项目概况 | [摘要与关键词](references/chapters/02-abstract.md) | 把现象、未知关系、研究思路与预期认识收束为一段。 |
+| 立项依据 | [立项依据](references/chapters/03-background.md) | 串起研究价值、已有证据和待解决的问题，写完整章。 |
+| 立项依据 | [研究背景与意义](references/chapters/04-significance.md) | 从典型现象说明为什么值得研究。 |
+| 立项依据 | [国内外研究现状](references/chapters/05-review.md) | 按证据或争议归纳进展，定位尚未解决的具体问题。 |
+| 立项依据 | [科学假说与研究思路](references/chapters/06-hypothesis.md) | 从证据缺口提出能用观察、推导或反例区分的解释。 |
+| 立项依据 | [参考文献](references/chapters/07-references.md) | 让每项论断都能追溯到具体文献。 |
+| 研究内容与方案 | [关键科学问题](references/chapters/08-questions.md) | 指出哪个关系尚不清楚，现有证据为什么无法回答。 |
+| 研究内容与方案 | [研究目标](references/chapters/09-goals.md) | 界定项目完成后能够解释、确定或证明什么。 |
+| 研究内容与方案 | [研究内容](references/chapters/10-content.md) | 拆分研究任务，明确各项产出以及任务之间的联系。 |
+| 研究内容与方案 | [研究方案（技术路线）](references/chapters/11-plan.md) | 沿用任务题名，说明如何获取证据、作出判断并验证。 |
+| 研究内容与方案 | [特色与创新点](references/chapters/12-innovation.md) | 说明对已有做法的关键改变，指出新增判断如何检验。 |
+| 研究内容与方案 | [年度研究计划](references/chapters/13-schedule.md) | 根据任务依赖安排阶段，写清各阶段的完成依据。 |
+| 研究内容与方案 | [预期成果](references/chapters/14-outcomes.md) | 区分拟获得的科学认识、验证依据与实际交付物。 |
+| 研究基础与条件 | [研究基础](references/chapters/15-basis.md) | 用前期工作的真实证据说明哪些环节已有支撑。 |
+| 研究基础与条件 | [可行性分析与风险应对](references/chapters/16-feasibility.md) | 说明关键步骤为什么可行，以及失败时还能回答什么。 |
+| 研究基础与条件 | [工作条件](references/chapters/17-conditions.md) | 将现有资源、尚缺条件和落实途径逐项对应到任务。 |
+| 研究基础与条件 | [在研与结题项目](references/chapters/18-projects.md) | 按表单分别写明在研分工、结题进展和本次申请的边界。 |
+| 补充说明 | [经费预算说明](references/chapters/19-budget.md) | 依据已有预算说明各项支出与研究任务的关系。 |
+| 补充说明 | [其他需要说明的情况](references/chapters/20-notes.md) | 逐条回应本次表单中特定的补充事项。 |
 
-“研究方案”“技术路线”归入第二项，“特色与创新”“特色与创新之处”归入第三项。创新点图按需要单独绘制，保留原稿只用文字说明创新的选择。实际章节名、顺序、要求以当前提纲为准。其他写作任务可查 [八个文字模块与配图用途](references/module-map.md)。标题或申请类别不能决定研究项数或插图数。
+目录是查找工具。提交稿的栏目、排序和篇幅按当次提纲处理，不自动增加假说、预算或其他栏目。给出标题或编号时先在用户的模板中定位，不能用本目录的编号推断。整章立项依据可直接使用整章入口，指定其下某节时只处理该节。技术路线归研究方案，创新之处归特色与创新点。合并栏目如“研究基础与可行性分析”同时读取“研究基础”和“可行性分析与风险应对”，沿用用户原有总标题。若同时给出多个栏目，按原提纲合并或拆分，在内部对齐问题、目标、任务、方法与证据。未请求的相邻章节仅作上下文。
 
 ## 实施
 
-- **撰写**。遵循 [统一风格](references/house-style.md)，从 [17 组表达模板](references/sections.md) 取所需句法。只改一段时保留原稿层级。格式与引用见 [写作细则](references/writing.md)。参照 [同题图文示范](references/paired-example.md) 或 [简版示例](references/example.md)。理论研究可用推导与反例，实证研究可用比较与独立证据，不预设工程平台或算法。
+- **撰写**。保留原稿层级，按本节的参考材料提取已有信息，缺少可选项时直接省略。题名和摘要应与正文一致。研究内容写要研究什么关系，方案说明怎样验证，创新点写改变什么才获得新认识。共用[行文风格](references/house-style.md)与[写作细则](references/writing.md)，需要辨明栏目时看[图文分工](references/module-map.md)。只写文字时不启动制图。保留原稿图号和引图句，删除模板中没有对应插图的图号。需要范例时查[同题示范](references/paired-example.md)或[简版示例](references/example.md)。
+- **本地查阅**。在 Skill 根目录运行 `python scripts/grant_figure.py --list` 查看章节，运行 `python scripts/grant_figure.py 技术路线 --prompt 图文` 查看该节可选提示词。只需复制单条时直接读章节文件。没有专用配图的章节仅按明确需求另作设计。
 - **绘图的强制顺序**。每一幅新图、改图及进度图都先生成或修改原生可编辑 PowerPoint（.pptx），保存后由 PowerPoint 逐页导出清晰 PNG，再将导出原图按正文位置嵌入 Word（.docx）并核对题注。禁止 AI 直接生成图像，禁止把整张位图塞进 PPT 充当源图，禁止绕开 PPT 另画插图。文字、框、箭头、图表、标注分别可改，真实照片或原始证据可作独立素材保留。
 - **执行绘图**。先读 [绘图流程](references/figures.md) 和 [可编辑配图库](references/diagram-library.md)。使用 [本地入口](scripts/grant_figure.py) 或按需编写原生 PPT 对象，再从最终 PPT 导出和插图。基于原稿另存副本，缺少正文时建立带图题的 Word 配图稿。更新以最新 PPT 为准。题名、变量、箭头、编号与论证强度需一致。脚本缺少运行条件时保留已生成文件，报告具体未完成步骤，不用其他图片代替。
 
@@ -39,4 +57,4 @@ description: "通用中文科研基金与项目申请书（本子）撰写、改
 
 短文直接给修订稿。请求文件时沿用用户的 Word、LaTeX 或 Markdown 格式和原有样式，保留模板提示、引文键、交叉引用、公式与图号，默认另存副本。只在确有缺失时附简短待补项。绘图交付可编辑 PPTX、由该文件导出的 PNG、插图版 Word，核对原生对象、可读性、术语、连接方向与 Word 分页。
 
-方法参考了本地 `researchwrite` 的材料边界、[Zenine 的 nsfc-writing](https://github.com/Zenine/nsfc-writing)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，科学问题与章节的组织方式经改写）、[ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) 的分节方法及 [nsfc-figure](https://github.com/njzjz/nsfc-agent-skills) 的可编辑图示思路。脚本独立编写。这些来源无需随申请材料输出。
+方法参考了本地 `researchwrite` 的材料边界、[Zenine 的 nsfc-writing](https://github.com/Zenine/nsfc-writing)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，科学问题与章节的组织方式经改写）、[ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) 的分节方法、[nsfc-write](https://github.com/njzjz/nsfc-agent-skills/blob/master/nsfc-write/SKILL.md) 的提纲组织与 [nsfc-figure](https://github.com/njzjz/nsfc-agent-skills) 的可编辑图示思路。脚本独立编写。这些来源无需随申请材料输出。

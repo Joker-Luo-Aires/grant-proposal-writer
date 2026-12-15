@@ -1,308 +1,427 @@
 # 基金本子撰写与绘图
 
-按研究内容、研究方案（技术路线）和创新点查阅图文提示词。文中的研究场景均为示范。
+选择申请书中的一节，展开阅读写作提示词和配图，或点击章节名称打开该节完整模板。目录只用于查找，实际标题和顺序以当次申报书为准。
 
-[提示词](#提示词) · [写作模板](#写作模板) · [可编辑配图](#可编辑配图) · [同题示范](skills/grant-proposal-writer/references/paired-example.md) · [风格指南](skills/grant-proposal-writer/references/house-style.md)
+[同题图文示范](skills/grant-proposal-writer/references/paired-example.md) · [行文风格](skills/grant-proposal-writer/references/house-style.md) · [跨章节提示词](skills/grant-proposal-writer/references/prompts.md)
 
-## 提示词
+## 项目概况
 
-### 文字 · 研究内容
+### [项目名称](skills/grant-proposal-writer/references/chapters/01-title.md)
 
-请先用一段概括各项研究之间的关系。每项以“研究对象与具体任务”命名，说明限制来自哪里、拟研究哪些关系、预期获得什么中间量或阶段认识，以及它怎样用于下一项。并行任务说明共享条件及各自贡献。保留必要的方法特征，将具体操作、参数设置和对照安排留给研究方案。任务数量由问题决定。
-
-### 绘图 · 研究内容
-
-绘制研究内容逻辑图。从正文提取目标、主项和子题。按目标与任务的对应关系分组，平行项并排或同级排列，依赖项之间标明传递的阶段成果。仅在有共用验证环节时安排汇合区。保留原有编号，不为对称额外添加研究项。描述任务间的科学联系，具体操作移到技术路线图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 文字 · 研究方案（技术路线）
-
-沿用研究内容的题名和顺序，把每一项展开为可执行的研究方案。交代材料从何而来、变量如何定义、关键步骤如何得到中间结果、结果依据什么判别。实验研究说明对照、独立参照及无法判定时的处理。理论研究说明假设、推导、极限情形和反例。不要只把研究内容换词扩写。先用一段概括总体技术路线，再按分项说明研究步骤、传递量、验证条件和适用边界。
-
-### 绘图 · 研究方案（技术路线）
-
-绘制总体技术路线图。画清各来源如何通过关键处理形成中间量，并在何处共同支撑结论。用带名称的箭头标明信息、参数、样本或结论的去向。最后说明如何验证。只有真实存在修正步骤时才画回路并标注触发条件。避免把内容图中的标题原样排一遍。若关键步骤需要独立解释，另页绘制分项原理或验证图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 文字 · 创新点
-
-每点用一个短题概括关键改变。围绕一个明确的已有做法，指出它依赖的前提和目前无法作出的判断。写明本研究改变了哪一项假设、表示、证据或推导方式，因此有望新增哪种辨识或解释能力，以及怎样验证这一差异。不要仅靠方法名称组合或“首次”来证明创新。对应到研究内容和方案中的具体环节。没有检验结果时保留拟议语气。
-
-### 绘图 · 创新点
-
-围绕一项创新，在相同对象、条件和评价口径下对齐已有做法与拟议做法。标明既有限制和改变的关键环节，用下方的对照、推导或反例说明新增判断如何检验。明确适用边界，未验证时仅展示设计。不虚构基线、提升幅度或结果，不照搬完整技术路线。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 文字总提示词
-
-请依据我提供的研究材料和申请书提纲，撰写或修改指定章节。先明确研究对象、适用条件、已有认识与仍待回答的问题。围绕一个具体判断组织每段，写清前提在哪种条件下失效、因此需要研究什么、研究结果能说明什么。相邻任务用可传递的变量、证据或阶段结论衔接。用准确、克制的中文学术语言，保持术语、引用和编号一致，区分已有成果、拟开展工作与待检验解释。遵守本次篇幅和原稿层级。直接给出正文，只在确实缺少关键材料时另列待补项。
-
-### 绘图总提示词
-
-根据正文确定本图要说明的一个核心关系。用空间位置表达并列与层级，在关键箭头旁标明传递物或条件。关系不明时不画因果箭头。白底、深色中文、细实线，必要时用虚线分区和浅色题带。优先画具体对象、过程、公式或对照，保留证据单位与来源。正文引图，图题明确对象，图注解释符号。文字、图形、连线、数据图表应在 PPT 内独立可改。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 文字 · 题名与摘要
-
-用一句话界定题名中的对象、关键条件和核心关系。摘要从值得解释的现象开始，交代现有解释的具体限制，提出核心问题，概括关键研究动作和能区分解释的证据，最后写明预期认识及用途。保留原文的结论强度，按指定字数收束。
-
-### 文字 · 立项依据与研究现状
-
-请用一个典型现象说明问题的重要性，再按学术争议、已有方法或证据来源组织研究进展。每组文献交代研究条件、已解决的部分和仍未解释的现象。最后把各组局限收束成当前项目要处理的缺口，保留原始引文与对应论断。缺乏可信依据的内容不扩写。
-
-### 文字 · 关键科学问题与研究目标
-
-把实践需求提炼为一个可研究的未知关系。说明已有观测为何难以区分不同解释，或现有理论在哪个边界失效。用问题句提出未知，用陈述句写出项目完成后能确定的关系、规律、判据或适用域。区分目标和实施动作，不用平台搭建替代科学问题。
-
-### 文字 · 研究基础、条件与可行性
-
-按本项目难点选择相关前期成果，分别写清谁在什么条件下获得了什么可核实结果，哪一部分可直接支持本项目的哪一步，还需验证什么。区分个人贡献与团队条件、已有与计划取得的资源。无法提供证明的成果不写为既成事实。
-
-### 文字 · 进度安排与预期成果
-
-依据实际起止时间和任务依赖安排阶段。每阶段交代研究动作、可检查的中间成果和后续用途。预期成果分别写明科学认识与可交付内容，指标、数量和合作分工只使用已确认的信息。未确定日历日期时使用相对阶段。
-
-### 绘图 · 问题与路径对照
-
-围绕同一对象呈现问题发生的位置。若对比两种路径，固定输入、评价对象和比较口径，将对应环节上下对齐，突出失效环节与拟改变的条件。若只解释一种现象，采用对象、局部放大和影响关系的构图，不虚构第二条路线。图注说明对比依据。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 绘图 · 分项原理与方法
-
-聚焦一个难点，放大输入如何变成输出。物理过程画对象、作用方向、边界和观测位置，算法画数据表示、关键变换和判据，理论研究画前提、关键关系和适用条件。符号和术语与正文一致。原理示意不冒充实测图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 绘图 · 对照设计与验证
-
-围绕一个待检验判断，列出保持不变的条件、改变的因素及独立参照。按对照组、试验矩阵、时间轴或推演分支组织，标明观测量和判据。将预期方向与实测值清楚区分。结果尚未产生时只展示设计及判别路径。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-### 绘图 · 前期成果与条件
-
-只用我提供的真实照片、图表、记录或已有模型结果。按各自能证明什么组织子图，保留坐标、单位、比例尺、图例和原始来源。以短题解释每幅证据对应的研究环节。没有原始证据时保留明确标识的图位或减少子图数量。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
-
-## 写作模板
+用最少的限定词说清对象、核心关系和研究边界。
 
 <details>
-<summary>01 项目名称</summary>
+<summary>写作提示词</summary>
 
-- 研究规律时用“〔关键工况〕下〔过程甲〕与〔过程乙〕的〔作用关系〕及〔可观测量〕演变规律”。
-- 研究方法时用“面向〔受约束的任务〕的〔研究对象〕〔辨识、计算或设计〕方法”。方法名承载创新时可用“〔关键机制〕约束的〔对象〕〔任务〕方法”。
-- 题名里保留一个主要判别点。对象、方法和交付物都很长时，将场景或方法细节移入摘要。
+**参考材料**　研究对象、关键条件、拟解释的关系或方法所解决的问题。
+
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅拟定或修改「项目名称」。从现有研究目标和研究内容中提取最能限定范围的对象、条件和未知关系。给出一个可直接使用的题名。若机制研究和方法研究两种表述都成立，可各拟一题并说明侧重。删去无法落到研究任务的技术名词，避免暗示已取得结果。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/01-title.md)
 
 </details>
 
+### [摘要与关键词](skills/grant-proposal-writer/references/chapters/02-abstract.md)
+
+把现象、未知关系、研究思路与预期认识收束为一段。
+
 <details>
-<summary>02 摘要</summary>
+<summary>写作提示词</summary>
 
-〔现象〕直接影响〔性能〕，在〔条件〕下准确获得〔关键量〕是〔目标〕的前提。现有〔路径甲〕依赖〔前提〕，〔路径乙〕则受〔材料或观测限制〕制约，当〔边界变化〕时，尚难〔具体判断〕。为此，本项目面向〔对象〕，研究〔机制或表征〕，确定〔中间量〕。基于〔中间量〕，建立〔两类量〕的〔关系或模型〕，进而辨明〔条件变化〕对〔目标量〕的作用。拟在〔独立参照或对象〕上检验〔判断〕，为〔限定范围内的科学认识或工程决策〕提供〔具体依据〕。
+**参考材料**　已确定的科学问题、研究任务、验证方式、预期认识和摘要字数限制。
 
-短摘要优先保留矛盾、方法区别和预期认识。英文摘要沿用同样的对象、比较条件和时态，未实施的步骤用计划语气。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「摘要与关键词」。从一个有依据的现象切入，写清现有解释在哪个条件下遇到困难。提出要回答的问题，概述最关键的研究动作及能区分不同解释的证据，用一句话说明预期认识和用途。按表单要求提取关键词。只要求摘要或关键词时仅交付该项，限字时按规定口径核对字数。英文版保持术语、时态和判断强度一致。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/02-abstract.md)
 
 </details>
 
+## 立项依据
+
+### [立项依据](skills/grant-proposal-writer/references/chapters/03-background.md)
+
+串起研究价值、已有证据和待解决的问题，写完整章。
+
 <details>
-<summary>03 背景和意义 · 典型现象切入</summary>
+<summary>写作提示词与配图</summary>
 
-〔研究对象〕在〔限定条件〕下同时受到〔因素甲〕与〔因素乙〕的影响。以〔代表性现象〕为例，改变〔变量〕会通过〔作用途径〕影响〔响应甲〕，同时改变〔响应乙〕。当〔实际条件〕发生变化时，按〔单一条件〕确定的〔参数或规律〕能否沿用，取决于〔未知关系〕。因此，需要研究〔可比较的对象〕，明确〔科学边界〕。
+**参考材料**　典型现象、可核验的文献及其适用条件、拟研究的问题与切入点。
 
-多段展开时，前段写需求和已知流程，中段用一个有材料支持的具体冲突，后段追到信息在哪一步丢失。必要时配对照图。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「立项依据」。先用具体情境说明解决这个问题会改变哪项认识或决策。按学术争议或证据来源归纳国内外研究进展，比较各条路线已经解释的现象及其边界。把尚不能区分的解释收束为明确问题，指出本项目拟增加什么关键证据。保留原始引文及对应论断，具体步骤留在研究方案。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/03-background.md)
+
+**绘图提示词 · 问题与路径对照**
+
+请根据「立项依据」的正文，围绕同一对象呈现问题发生的位置。若对比两种路径，固定输入、评价对象和比较口径，将对应环节上下对齐，突出失效环节与拟改变的条件。若只解释一种现象，采用对象、局部放大和影响关系的构图，不虚构第二条路线。图注说明对比依据。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/03-compare.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/03-compare.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/03-compare.json)
 
 </details>
 
+### [研究背景与意义](skills/grant-proposal-writer/references/chapters/04-significance.md)
+
+从典型现象说明为什么值得研究。
+
 <details>
-<summary>04 指南导向的科学意义 · 同环节对照</summary>
+<summary>写作提示词与配图</summary>
 
-〔当年指南的具体研究方向〕要求在〔场景〕中解决〔任务〕。目前，〔输入〕经过〔已有处理环节〕形成〔结果〕。其中，〔某个关键转换〕依赖〔条件〕，一旦〔边界改变〕，〔传递物〕便难以支持〔下一判断〕。本项目从〔拟保留的信息〕入手，研究〔新关系〕，把〔原先无法使用的量〕纳入〔同一环节〕，从而检验〔具体问题〕。两种路径的对应关系如图〔序号〕所示。
+**参考材料**　代表性现象、影响范围、已有证据以及研究可能改变的判断。
 
-只有拿到对应年度的原文才直接引述指南。把变化画在同一环节，保持输入与比较口径一致。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「研究背景与意义」。选取可以追溯到材料的现象，写清它在什么场景下影响什么判断。说明现有认识何时失效，追到仍不清楚的机制或条件。说明这项研究能推进哪些认识，再结合已有材料交代实际用途。引用指南时核对年度和原文，不用笼统的产业前景开篇。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/04-significance.md)
+
+**绘图提示词 · 典型现象与已有路径**
+
+请根据「研究背景与意义」的正文，以同一对象为起点，标出条件变化在哪个环节使已有判断失效。并列展示原条件和目标条件下可利用的信息，突出尚待解释的差异。若只有一种现象，改画对象和局部放大，省去无依据的比较。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/03-compare.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/03-compare.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/03-compare.json)
 
 </details>
 
+### [国内外研究现状](skills/grant-proposal-writer/references/chapters/05-review.md)
+
+按证据或争议归纳进展，定位尚未解决的具体问题。
+
 <details>
-<summary>05 国内外进展及小结</summary>
+<summary>写作提示词与配图</summary>
 
-围绕〔局部问题〕，现有工作主要采用〔路线甲〕和〔路线乙〕。〔文献组甲〕以〔输入和前提〕为依据，能够在〔边界〕内获得〔已验证结果〕。为处理〔此前未处理的困难〕，〔文献组乙〕引入〔新量或机制〕，使〔新增能力〕成为可能。两类方法均需要〔共同前提〕。在本项目所考虑的〔场景〕中，〔前提失效的具体原因〕，致使〔两种效应〕难以区分。由此，需要确定〔缺少的关系或证据〕。
+**参考材料**　已核对的论文、各自的对象和条件、可以支持的结论与原始引文键。
 
-每组引文紧接所支撑的命题。多条进展线最后可分别用半句落到对应研究问题，不将不同样本、工况下的指标直接排序。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「国内外研究现状」。围绕同一个判断把文献按证据路径分组。逐组写出研究对象、成立条件、已解决的问题和剩余限制。研究结论看似冲突时先检查定义、观测口径和样本差异。小结指出哪项证据仍然缺失，并引出本项目问题。保留引文键及对应论断，仅有题名时不推断研究结果。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/05-review.md)
+
+**绘图提示词 · 已有研究路径比较**
+
+请根据「国内外研究现状」的正文，用同一研究对象和判断作为两端，按各类工作采用的证据、成立前提和解释范围对齐路径，给出引文标记。标明哪些比较条件并不等价，避免把不同数据集的指标直接排序。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/03-compare.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/03-compare.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/03-compare.json)
 
 </details>
 
+### [科学假说与研究思路](skills/grant-proposal-writer/references/chapters/06-hypothesis.md)
+
+从证据缺口提出能用观察、推导或反例区分的解释。
+
 <details>
-<summary>06 关键科学问题 · 跨环节传递</summary>
+<summary>写作提示词</summary>
 
-**（〔序号〕）〔条件〕下〔对象〕由〔表示甲〕向〔表示乙〕转化的〔一致性或可辨识性〕问题**
+**参考材料**　已知现象、可能解释、能够区分解释的证据和适用边界。
 
-〔研究对象〕须通过〔过程〕才能获得〔关键状态〕。〔前一过程〕与〔后一过程〕在〔空间尺度、时间尺度或物理约束〕上存在〔差异〕，使得〔信息〕在转换时〔缺失或偏移〕。当〔额外变化〕出现时，前序偏差还会沿〔传递途径〕影响〔观测结果〕，仅凭〔现有观测〕难以分清〔两种解释〕。因此，如何〔揭示关系〕，明确〔关系保持或失效的条件〕，是〔目标〕需要解决的关键科学问题。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「科学假说与研究思路」。说明已有证据允许哪些解释，为什么还不能区分。若材料支持明确假说，用条件句分别写出预期观察和会削弱该解释的现象。若属于探索或证明问题，提出待刻画的关系、性质或边界。交代新的观察或推导会怎样推进认识，避免把假说写成结论。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/06-hypothesis.md)
 
 </details>
 
+### [参考文献](skills/grant-proposal-writer/references/chapters/07-references.md)
+
+让每项论断都能追溯到具体文献。
+
 <details>
-<summary>07 关键科学问题 · 相互制约</summary>
+<summary>写作提示词</summary>
 
-**（〔序号〕）〔约束甲〕与〔约束乙〕共同作用下的〔状态或边界〕问题**
+**参考材料**　正文引文位置、已核实的文献条目或原始文献库、表单要求的格式。
 
-〔甲〕和〔乙〕分别决定〔响应的两个方面〕。在〔基准状态〕下，〔现有关系〕可以解释〔观测〕。然而，当〔条件〕改变时，〔因素甲〕通过〔路径〕改变〔共享变量〕，〔因素乙〕也会使同一变量发生变化。现有〔观测方式〕只能获得〔合成结果〕。两种作用在何种条件下可以分离，其相对贡献随〔参数〕如何变化，仍有待阐明。
+**写作提示词**
 
-问题段写到未知量为止。算法、平台、模型结构留给研究方案。
+请依据我提供的材料和申报提纲，仅整理「参考文献」。逐一对照原稿引文和所给文献，保留原有引用键及其论断范围。按目标格式整理已核实条目，核对文中顺序、重复记录和缺失字段。只有摘要时不外推全文结论，缺失的作者、题名、卷页或 DOI 单列待核实。不要编造条目。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/07-references.md)
 
 </details>
 
+## 研究内容与方案
+
+### [关键科学问题](skills/grant-proposal-writer/references/chapters/08-questions.md)
+
+指出哪个关系尚不清楚，现有证据为什么无法回答。
+
 <details>
-<summary>08 总目标与长期目标</summary>
+<summary>写作提示词</summary>
 
-本项目面向〔对象和需求〕，围绕〔需要解决的核心关系〕开展研究。确定〔状态甲〕的〔规律或范围〕，建立〔甲与乙〕的〔可计算关联〕，辨明〔适用条件〕下〔关键因素〕的作用，形成〔方法或判据〕。以〔约定的独立参照〕验证〔能力〕，为〔特定决策〕提供依据。
+**参考材料**　已有观察、解释冲突、失效条件、研究对象和可观测量。
 
-有长期目标栏目时另起一段。申请人长期围绕〔方向〕开展研究，前期已在〔可核实条件〕下获得〔阶段成果〕，解决了〔已解决的部分〕。当研究对象拓展至〔新边界〕，尚缺少〔新增能力〕。本项目将把〔已有结果〕用于〔具体环节〕，进一步研究〔新增问题〕，为〔长期目标〕补足〔明确一环〕。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「关键科学问题」。将实际困难追到尚未明确的关系、机制或理论边界。每个问题先用短题点出未知关系，再交代何种条件使已有观测难以分辨不同解释，最后用可回答的问题收束。只写问题，不列实施步骤。设备、平台或算法本身不能代替科学问题。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/08-questions.md)
 
 </details>
 
+### [研究目标](skills/grant-proposal-writer/references/chapters/09-goals.md)
+
+界定项目完成后能够解释、确定或证明什么。
+
 <details>
-<summary>09 研究内容总述与主项</summary>
+<summary>写作提示词</summary>
 
-本项目面向〔研究对象〕，从〔对象如何获得〕、〔关系如何辨明〕和〔规律如何使用〕等方面开展研究，并在〔应用场景〕中检验〔关键判断〕。各项研究内容的逻辑关系如图〔序号〕所示。
+**参考材料**　关键科学问题、可用证据、任务边界、已有约定的评价条件。
 
-**（〔序号〕）〔机制或约束〕驱动的〔研究对象及核心任务〕**
+**写作提示词**
 
-〔关键状态〕是〔后续研究〕的依据。受〔主要限制〕影响，现有〔手段〕难以〔达到的能力〕。为此，围绕〔本项内部的几个子问题〕开展研究，形成〔可交给下一项的具体对象〕。
+请依据我提供的材料和申报提纲，仅撰写或修改「研究目标」。从核心科学问题反推总目标，用可判断的陈述句说明拟确定的关系、规律、判据或适用域。若需分目标，分别写明对象、预期认识和能够检验它的依据，与研究内容相互对应。实验步骤和交付物放到各自栏目，避免自行承诺量化指标。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/09-goals.md)
 
 </details>
 
+### [研究内容](skills/grant-proposal-writer/references/chapters/10-content.md)
+
+拆分研究任务，明确各项产出以及任务之间的联系。
+
 <details>
-<summary>10 独立子题 · 分层展开</summary>
+<summary>写作提示词与配图</summary>
 
-**● 〔限定条件〕下的〔中间量〕〔辨识或建模〕**
+**参考材料**　科学问题、研究目标、已有任务题名、任务间的依赖或并列关系。
 
-针对〔现有做法〕在〔条件〕下〔局限及后果〕的问题，研究〔过程〕与〔观测量〕之间的作用关系，分析〔因素〕对〔响应方向或范围〕的影响，确定〔中间量〕。在此基础上，研究〔中间量〕约束下的〔第二个问题〕，建立〔输入〕与〔输出〕之间的〔映射、判据或模型〕，为〔下一个子题〕提供〔可直接使用的量〕。
+**写作提示词**
 
-下一子题可从“面向已获得的〔前一输出〕”起句。若为并行研究，改为“在相同的〔条件〕下，分别考察……”并说明如何合并。
+请依据我提供的材料和申报提纲，仅撰写或修改「研究内容」。先用一段概括各项研究之间的关系。每项以“研究对象与具体任务”命名，说明限制来自哪里、拟研究哪些关系、预期获得什么中间量或阶段认识，以及它怎样用于下一项。并行任务说明共享条件及各自贡献。保留必要的方法特征，将具体操作、参数设置和对照安排留给研究方案。任务数量由问题决定。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/10-content.md)
+
+**绘图提示词 · 研究内容逻辑图**
+
+请根据「研究内容」的正文，绘制研究内容逻辑图。从正文提取目标、主项和子题。按目标与任务的对应关系分组，平行项并排或同级排列，依赖项之间标明传递的阶段成果。仅在有共用验证环节时安排汇合区。保留原有编号，不为对称额外添加研究项。描述任务间的科学联系，具体操作移到技术路线图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/01-logic.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/01-logic.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/01-logic.json)
 
 </details>
 
+### [研究方案（技术路线）](skills/grant-proposal-writer/references/chapters/11-plan.md)
+
+沿用任务题名，说明如何获取证据、作出判断并验证。
+
 <details>
-<summary>11 一题一段 · 紧凑表达</summary>
+<summary>写作提示词与配图</summary>
 
-**（〔序号〕）〔方法特征〕约束下的〔可判定任务〕**
+**参考材料**　研究内容各项题名、输入与来源、关键步骤、比较条件、独立参照和判据。
 
-针对〔观测或条件受限〕造成〔中间判断偏差〕、进而导致〔目标量失准〕的问题，研究〔基础关系〕，分析〔对象、作用过程与响应〕，确定〔状态量〕。研究〔影响量〕随〔条件〕的变化规律，结合〔证据或约束〕建立〔关系模型〕。研究〔状态量〕与〔另一项产出〕共同约束下的〔核心任务〕，通过〔关键运算或判据〕确定〔目标及其范围〕。
+**写作提示词**
 
-独立验证项改以“选取……”“搭建……”起笔，按同一对象的不同阶段说明采什么、如何对应、分别检验前面哪些判断。避免把前三项摘要重新抄一遍。
+请依据我提供的材料和申报提纲，仅撰写或修改「研究方案（技术路线）」。沿用研究内容的题名和顺序，把每一项展开为可执行的研究方案。交代材料从何而来、变量如何定义、关键步骤如何得到中间结果、结果依据什么判别。实验研究说明对照、独立参照及无法判定时的处理。理论研究说明假设、推导、极限情形和反例。不要只把研究内容换词扩写。先用一段概括总体技术路线，再按分项说明研究步骤、传递量、验证条件和适用边界。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/11-plan.md)
+
+**绘图提示词 · 总体技术路线图**
+
+请根据「研究方案（技术路线）」的正文，绘制总体技术路线图。画清各来源如何通过关键处理形成中间量，并在何处共同支撑结论。用带名称的箭头标明信息、参数、样本或结论的去向。最后说明如何验证。只有真实存在修正步骤时才画回路并标注触发条件。避免把内容图中的标题原样排一遍。若关键步骤需要独立解释，另页绘制分项原理或验证图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/02-plan.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/02-plan.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/02-plan.json)
+
+**绘图提示词 · 分项原理与方法**
+
+请根据「研究方案（技术路线）」的正文，聚焦一个难点，放大输入如何变成输出。物理过程画对象、作用方向、边界和观测位置，算法画数据表示、关键变换和判据，理论研究画前提、关键关系和适用条件。符号和术语与正文一致。原理示意不冒充实测图。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/04-principle.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/04-principle.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/04-principle.json)
+
+**绘图提示词 · 对照设计与验证**
+
+请根据「研究方案（技术路线）」的正文，围绕一个待检验判断，列出保持不变的条件、改变的因素及独立参照。按对照组、试验矩阵、时间轴或推演分支组织，标明观测量和判据。将预期方向与实测值清楚区分。结果尚未产生时只展示设计及判别路径。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/05-contrast.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/05-contrast.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/05-contrast.json)
+
+**绘图提示词 · 知识检索与反馈**
+
+请根据「研究方案（技术路线）」的正文，从实际材料中标明知识来源、检索条件、候选证据和判断依据。区分检索到的材料和已经验证的结论。仅在证据不足时有明确补查步骤的情况下，画出触发条件、回到哪一步及停止条件。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/07-knowledge.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/07-knowledge.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/07-knowledge.json)
 
 </details>
 
+### [特色与创新点](skills/grant-proposal-writer/references/chapters/12-innovation.md)
+
+说明对已有做法的关键改变，指出新增判断如何检验。
+
 <details>
-<summary>12 研究方案（技术路线） · 主线与并行</summary>
+<summary>写作提示词与配图</summary>
 
-按照〔研究对象〕的〔演化或信息传递关系〕，本项目的总体研究方案如图〔序号〕所示。首先，由〔输入〕经〔变换〕获得〔量甲〕。与此同时，依据〔独立来源〕确定〔量乙〕。将〔甲、乙〕在〔共享基准〕下对应，结合〔约束或判据〕求得〔目标量〕。对〔出现具体异常的情形〕，依据〔证据〕修正〔确切步骤〕。最后，通过〔独立试验或算例〕验证〔关键关系〕。
+**参考材料**　可比较的已有做法、前提和局限、拟议变化、对应的任务与验证设计。
 
-纯串行时删去“与此同时”，无反馈时去掉修正句。总图的跨区箭头要标明传的量或动作。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「特色与创新点」。每点用一个短题概括关键改变。围绕一个明确的已有做法，指出它依赖的前提和目前无法作出的判断。写明本研究改变了哪一项假设、表示、证据或推导方式，因此有望新增哪种辨识或解释能力，以及怎样验证这一差异。不要仅靠方法名称组合或“首次”来证明创新。对应到研究内容和方案中的具体环节。没有检验结果时保留拟议语气。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/12-innovation.md)
+
+**绘图提示词 · 创新点对比图**
+
+请根据「特色与创新点」的正文，围绕一项创新，在相同对象、条件和评价口径下对齐已有做法与拟议做法。标明既有限制和改变的关键环节，用下方的对照、推导或反例说明新增判断如何检验。明确适用边界，未验证时仅展示设计。不虚构基线、提升幅度或结果，不照搬完整技术路线。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/08-innovation.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/08-innovation.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/08-innovation.json)
 
 </details>
 
+### [年度研究计划](skills/grant-proposal-writer/references/chapters/13-schedule.md)
+
+根据任务依赖安排阶段，写清各阶段的完成依据。
+
 <details>
-<summary>13 分项方案 · 一幅图讲透一个操作</summary>
+<summary>写作提示词与配图</summary>
 
-面向〔本项任务〕，以〔材料来源、可观测量及范围〕为输入，依据〔物理规律、定义或规则〕构造〔可计算表示〕。将〔变量〕与〔几何、时间、工况或数据索引〕逐一对应，得到〔中间表示〕。选取〔基准组〕，在保持〔控制条件〕一致的情况下改变〔目标变量〕，构造〔对照或边界情形〕。根据〔判据〕比较〔两组结果〕，识别〔方向、区间、耦合或失效条件〕。若〔判据不满足〕，通过〔独立证据〕定位〔原因〕，并限定〔结论范围〕。将〔有效结果〕连同〔适用条件和必要元数据〕交给〔后续步骤〕。
+**参考材料**　已确认的起止时间、任务顺序、可并行事项、阶段产出和验证节点。
 
-有两种落图法。先写完完整方案后紧接图，或以“为〔目的〕，拟通过〔操作〕确定〔量〕，研究方案如图〔序号〕所示”引图，图后按模块顺序解释具体实现。要包含「怎样从输入得到输出」的细节，不以算法名替代过程。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「年度研究计划」。按已确认的项目周期安排任务。每个阶段写清要完成的研究动作、可核实的阶段成果及其如何用于后续任务。允许并行，取得输入后再安排依赖它的步骤。时间未定时使用相对阶段，仅在用户提供日期时写入日历年份。最终成果另列时避免重复。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/13-schedule.md)
+
+**绘图提示词 · 年度计划与进度图**
+
+请根据「年度研究计划」的正文，横轴按已确认的年度或阶段划分，纵轴沿用研究任务名称。用时间条标明起止和跨期工作。对存在依赖的步骤，核对所需输入何时可用。没有具体日期时只写相对阶段，不预设项目年限。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/09-schedule.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/09-schedule.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/09-schedule.json)
 
 </details>
 
+### [预期成果](skills/grant-proposal-writer/references/chapters/14-outcomes.md)
+
+区分拟获得的科学认识、验证依据与实际交付物。
+
 <details>
-<summary>14 验证与适用边界</summary>
+<summary>写作提示词</summary>
 
-选取〔代表对象〕，在〔约定的工况〕下同步获取〔输入量〕与〔独立参照〕。在〔阶段甲〕，将〔计算结果〕与〔独立观测〕比对，检验〔主项一〕。在〔阶段乙〕，保持〔控制变量〕，改变〔区分两种解释的关键量〕，考察〔主项二〕。利用未参与〔拟合或调参〕的〔对象或条件〕验证〔主项三〕，界定〔方法适用范围〕。
+**参考材料**　研究目标、验证口径、确认的成果类型和数量、交付对象。
 
-理论研究可写“在〔假设〕下，由〔已有性质〕推导〔待证关系〕。通过〔极限情形或反例〕检验放宽〔条件〕后结论是否仍成立，确定〔适用域〕。”实证研究按观察对象、分组依据、比较条件及稳健性证据展开。
+**写作提示词**
 
-软件类先写模块接收什么、向谁传什么，再写典型对象怎样走完流程。界面截图只能证明界面或功能存在，不能证明模型精度。
+请依据我提供的材料和申报提纲，仅撰写或修改「预期成果」。逐项对应研究目标，写明预期辨明的关系或性质、检验方式以及能形成的成果。分别处理预期科学认识、方法工具、可交付材料和已确认的培养计划。量化承诺必须有用户依据。对于方向尚不明确的问题，写拟界定的条件和范围，保留不同结果的可能性。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/14-outcomes.md)
 
 </details>
 
+## 研究基础与条件
+
+### [研究基础](skills/grant-proposal-writer/references/chapters/15-basis.md)
+
+用前期工作的真实证据说明哪些环节已有支撑。
+
 <details>
-<summary>15 创新点</summary>
+<summary>写作提示词与配图</summary>
 
-**（〔序号〕）提出〔关键变化〕引导的〔具体方法〕**
+**参考材料**　本人和团队的相关成果、原始记录、适用条件、实际贡献及对应任务。
 
-针对〔旧方法〕将〔条件〕视为〔固定假定〕而导致的〔局限〕，提出〔方法〕。把〔原本混在一起或未显式利用的信息〕表征为〔新量〕，建立其与〔目标变量〕的〔关系〕。由此可在〔给定边界〕下区分〔此前混淆的效应〕，并通过〔有区别力的对照〕检验〔新增判断〕。
+**写作提示词**
 
-一项突出一个处理差异。若材料尚不足以认定新颖性，只说提出或拟研究的做法。
+请依据我提供的材料和申报提纲，仅撰写或修改「研究基础」。按本项目的具体难点筛选前期工作。分别写清谁在何种条件下获得了哪些可核实结果，哪项方法或数据能够直接支持当前的哪一步，转用到新场景还需验证什么。区分个人贡献与团队积累。没有结果时只交代已具备的材料与方法条件，不把计划写成成果。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/15-basis.md)
+
+**绘图提示词 · 前期成果与条件**
+
+请根据「研究基础」的正文，只用我提供的真实照片、图表、记录或已有模型结果。按各自能证明什么组织子图，保留坐标、单位、比例尺、图例和原始来源。以短题解释每幅证据对应的研究环节。没有原始证据时保留明确标识的图位或减少子图数量。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/06-evidence.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/06-evidence.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/06-evidence.json)
 
 </details>
 
+### [可行性分析与风险应对](skills/grant-proposal-writer/references/chapters/16-feasibility.md)
+
+说明关键步骤为什么可行，以及失败时还能回答什么。
+
 <details>
-<summary>16 研究基础、可行性与工作条件</summary>
+<summary>写作提示词</summary>
 
-在〔相关难点〕方面，申请人或团队已在〔对象及条件〕下开展〔已有工作〕，获得〔可核实结果〕，如图〔序号〕所示。该研究形成的〔方法、样本或装置〕可直接用于本项目〔具体步骤〕。由于〔本项目与前期条件的差异〕，仍需〔新验证〕。
+**参考材料**　关键步骤、已有证据、尚未满足的条件、风险信号和已确认的替代办法。
 
-条件段按〔所需观测〕、〔现有设备及能力范围〕、〔尚缺条件与已落实途径〕对应写。论文、专利和分工只用本人的已核实资料。已有图缺失时先留图位，不能把演示样图当成研究基础。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「可行性分析与风险应对」。逐项说明方案中最难的步骤需要什么前提，现有证据已经支撑到哪一步。对风险说明触发条件、影响范围、可实施的备选路径及其能回答的问题。若替代办法尚未落实，明确标为待确认。不要重复列举团队成果或笼统声称风险可控。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/16-feasibility.md)
 
 </details>
 
+### [工作条件](skills/grant-proposal-writer/references/chapters/17-conditions.md)
+
+将现有资源、尚缺条件和落实途径逐项对应到任务。
+
 <details>
-<summary>17 年度计划与预期成果</summary>
+<summary>写作提示词与配图</summary>
 
-**〔起始年月〕至〔结束年月〕**　围绕〔任务〕，完成〔具体研究动作〕，形成〔参数集、关系或模块〕，以〔对照或记录〕判明〔阶段完成的条件〕，并将〔成果〕用于后续的〔任务〕。
+**参考材料**　已具备资源、能力范围、实际使用权限、尚缺条件与合作落实依据。
 
-预期成果分开写科学认识、方法或系统、应用验证和人才培养，只保留已确定类别。论文数量、指标与起止年月不能从范例推算。
+**写作提示词**
+
+请依据我提供的材料和申报提纲，仅撰写或修改「工作条件」。沿研究任务说明需要哪些设备、数据、场地、理论工具或协作条件。对已具备部分写清能力与用途，对缺项交代解决途径和落实状态。区分所在单位拥有、团队可用和拟申请使用。未获确认的合作、访问权限和购置计划不得写成既成事实。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
+
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/17-conditions.md)
+
+**绘图提示词 · 工作条件与任务对应图**
+
+请根据「工作条件」的正文，围绕研究任务选取已获授权的真实设备照片、平台记录或数据示例。分区标明各自的能力范围及支持的步骤。不要把拟购设备或未落实合作放入已有条件区。缺少证据时仅留清楚标注的图位。先用 PowerPoint 原生对象制作可编辑 PPTX，保存后由 PowerPoint 导出 PNG，按正文引用顺序嵌入 Word 副本并核对题注。无原稿时另建 Word 配图稿。禁止 AI 直接生图和整图贴入 PPT。
+
+[可编辑 PPT](skills/grant-proposal-writer/assets/engineering/06-evidence.pptx) · [预览 PNG](skills/grant-proposal-writer/assets/engineering/06-evidence.png) · [布局 JSON](skills/grant-proposal-writer/assets/engineering/06-evidence.json)
 
 </details>
 
-## 可编辑配图
+### [在研与结题项目](skills/grant-proposal-writer/references/chapters/18-projects.md)
 
-### 01 内容逻辑
+按表单分别写明在研分工、结题进展和本次申请的边界。
 
-窄列写目标，宽列分主项。交接物写在箭头旁。验证单列在底部。
+<details>
+<summary>写作提示词</summary>
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/01-logic.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/01-logic.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/01-logic.json)
+**参考材料**　项目任务书或结题材料、已核准信息、申请人职责及本项目拟开展的工作。
 
-<img src="skills/grant-proposal-writer/assets/engineering/01-logic.png" alt="内容逻辑" width="600">
+**写作提示词**
 
-### 02 总体方案
+请依据我提供的材料和申报提纲，仅撰写或修改「在研与结题项目」。只整理所给项目记录，依表单区分在研与已结题项目，保留项目名称、编号、期限及个人职责的原始口径。分别说明可沿用的工作和本次新增的研究对象、问题或条件。结题成果依据已确认的记录填写，缺少记录时标明待确认，不擅自填“无”。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
 
-两条来源在上部独立构造，带名称的量流入共同计算，最下方列检验。
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/18-projects.md)
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/02-plan.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/02-plan.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/02-plan.json)
+</details>
 
-<img src="skills/grant-proposal-writer/assets/engineering/02-plan.png" alt="总体方案" width="600">
+## 补充说明
 
-### 03 路径对照
+### [经费预算说明](skills/grant-proposal-writer/references/chapters/19-budget.md)
 
-左侧同一输入，上下相同位置是相同环节，右端同一评价对象。环节内部画出差别。
+依据已有预算说明各项支出与研究任务的关系。
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/03-compare.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/03-compare.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/03-compare.json)
+<details>
+<summary>写作提示词</summary>
 
-<img src="skills/grant-proposal-writer/assets/engineering/03-compare.png" alt="路径对照" width="600">
+**参考材料**　本次实际表单、已确认的预算表、测算依据、研究任务与使用安排。
 
-### 04 原理与测量
+**写作提示词**
 
-上层示意物理对象和采集位置，中层解释对应关系，下层写定义、变换和独立校验。
+请依据我提供的材料和申报提纲，仅撰写或修改「经费预算说明」。仅为表单需要说明的已列预算撰写用途和测算依据，沿用原科目、单位和核准金额。说明哪项任务为何需要这笔支出，依据哪些用量、单价或记录测算。发现合计不一致时单列待确认，不自行分配预算、推定比例或引用未经核实的限额。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/04-principle.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/04-principle.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/04-principle.json)
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/19-budget.md)
 
-<img src="skills/grant-proposal-writer/assets/engineering/04-principle.png" alt="原理与测量" width="600">
+</details>
 
-### 05 交叉对照
+### [其他需要说明的情况](skills/grant-proposal-writer/references/chapters/20-notes.md)
 
-设计矩阵、计算关系、带条件的复测分支。格子的组合要有明确含义。
+逐条回应本次表单中特定的补充事项。
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/05-contrast.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/05-contrast.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/05-contrast.json)
+<details>
+<summary>写作提示词</summary>
 
-<img src="skills/grant-proposal-writer/assets/engineering/05-contrast.png" alt="交叉对照" width="600">
+**参考材料**　栏目原文、已确认的适用情形、时间和相关事实、必要的支撑材料。
 
-### 06 研究基础
+**写作提示词**
 
-样机、采集、样本与结果四个可替换图位，各有短题。按现有真实材料调整数量。
+请依据我提供的材料和申报提纲，仅撰写或修改「其他需要说明的情况」。按表单逐项整理申请人提供的事实，保留每一项原有标题和顺序。仅写与所问事项直接有关的时间、范围、区别与联系。缺少事实依据时列出最少待确认项，不推测身份、经历或承诺，也不代替申请人作出声明。只有明确确认不适用时才按表单要求处理。沿用原稿术语、编号和篇幅要求。仅将确实缺失的关键信息另列为待补项，不虚构事实。
 
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/06-evidence.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/06-evidence.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/06-evidence.json)
+[查看本节写作模板](skills/grant-proposal-writer/references/chapters/20-notes.md)
 
-<img src="skills/grant-proposal-writer/assets/engineering/06-evidence.png" alt="研究基础" width="600">
-
-### 07 知识检索
-
-上区组织异构知识，中区做条件判别和证据回补，下区记录验证结果与适用范围。
-
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/07-knowledge.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/07-knowledge.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/07-knowledge.json)
-
-<img src="skills/grant-proposal-writer/assets/engineering/07-knowledge.png" alt="知识检索" width="600">
-
-### 08 创新点
-
-上方对比校时依据，下方给出新增判断与检验设计。
-
-[PPT 源文件](skills/grant-proposal-writer/assets/engineering/08-innovation.pptx) · [高清 PNG](skills/grant-proposal-writer/assets/engineering/08-innovation.png) · [布局参数](skills/grant-proposal-writer/assets/engineering/08-innovation.json)
-
-<img src="skills/grant-proposal-writer/assets/engineering/08-innovation.png" alt="创新点" width="600">
+</details>
