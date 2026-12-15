@@ -4,6 +4,7 @@
   const $$ = (q, root=document) => [...root.querySelectorAll(q)];
   const esc = t => String(t).replace(/[&<>"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = (name,s=18) => '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+window.ICONS[name]+'</svg>';
+  const siteName = document.querySelector('meta[name="application-name"]').content;
   const {prompts, texts, figs, examples, style, how} = window.LIBRARY;
 
   const zip = 'downloads/grant-proposal-writer.zip';
@@ -30,7 +31,7 @@
     {title:'安装与调用',html:'<p>下载 Skill 压缩包，解压后把整个 <code>grant-proposal-writer</code> 目录放入 <code>~/.codex/skills/</code>。确认路径为 <code>~/.codex/skills/grant-proposal-writer/SKILL.md</code>，再打开新的 Codex 会话。</p><p>在对话中附上自己的材料和申报提纲，然后复制下列指令。页面本身只提供查阅与下载，不会收集申请材料。</p>'},
     {title:'绘图与 Word 插图',html:how[0].html},
     {title:'脚本调用与更新',html:how[1].html},
-    {title:'版本与参考来源',html:'<p>Grant Proposal Writer V4 用于中文科研申请书撰写与配图。网页与安装包读取同一套提示词和模板。图中数据关系与段落均为写法示范，未附申请书原件。具体要求以目标年度的申请指南和表单为准。</p><p>部分科学问题和章节组织方法改写自 <a href="https://github.com/Zenine/nsfc-writing">Zenine / nsfc-writing</a>，原作遵循 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。其他参考包括 researchwrite、<a href="https://github.com/huangwb8/ChineseResearchLaTeX">ChineseResearchLaTeX</a> 和 <a href="https://github.com/njzjz/nsfc-agent-skills">nsfc-figure</a>。图标来自 <a href="https://lucide.dev/">Lucide</a>。</p>'},
+    {title:'项目与参考来源',html:'<p>Grant Proposal Writer 用于中文科研申请书撰写与配图。网页与安装包读取同一套提示词和模板。图中数据关系与段落均为写法示范，未附申请书原件。具体要求以目标年度的申请指南和表单为准。</p><p>部分科学问题和章节组织方法改写自 <a href="https://github.com/Zenine/nsfc-writing">Zenine / nsfc-writing</a>，原作遵循 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。其他参考包括 researchwrite、<a href="https://github.com/huangwb8/ChineseResearchLaTeX">ChineseResearchLaTeX</a> 和 <a href="https://github.com/njzjz/nsfc-agent-skills">nsfc-figure</a>。图标来自 <a href="https://lucide.dev/">Lucide</a>。</p>'},
   ];
   const groups = {examples,style,guide:forms};
   const usage = [
@@ -158,7 +159,8 @@
     copies=[];
     let title=page==='figs'?gallery(part):lib?library(page,part):article(page,part);
     assignFiles(main);
-    document.title=title+' · '+pages[page]+' · Grant Writer';
+    const isHome = page==='prompts' && (!part || part==='content') && !anchor;
+    document.title = isHome ? siteName : siteName+' · '+title;
     const sel=$('aside nav [aria-current]',main);
     if(sel&&sel.parentElement.scrollWidth>sel.parentElement.clientWidth) sel.parentElement.scrollLeft=sel.offsetLeft-20;
     if(sel&&sel.parentElement.scrollHeight>sel.parentElement.clientHeight)sel.parentElement.scrollTop=Math.max(0,sel.offsetTop-150);
