@@ -1,4 +1,4 @@
-"""按申请书章节查提示词和文字模板。制图时由可编辑 PPTX 导出 PNG，再将 PNG 嵌入 Word。"""
+"""按申请书章节查提示词和可选写法。制图时由可编辑 PPTX 导出 PNG，再将 PNG 嵌入 Word。"""
 import argparse
 import hashlib
 import io
@@ -155,14 +155,24 @@ def run(a):
     if not src:
         raise ValueError('请指定章节、JSON 或 PPTX 文件。使用 --list 查看章节。')
     chapter = select(items, src)
-    if a.prompt or a.template:
+    if a.approach and (a.prompt or a.template or a.figure or src in COMBINED):
+        raise ValueError('--approach 请单独用于一个章节。')
+    if a.figure:
+        if not chapter:
+            raise ValueError('--figure 需要指定一个章节。')
+        options = chapter['drawings']
+        diagram = next((d for d in options if a.figure in (d['fig'], d['title'])), None)
+        if not diagram:
+            raise ValueError('请核对本节图样，可选 ' + ' / '.join(d['fig'] for d in options))
+        chapter = dict(chapter, drawings=[diagram])
+    if a.prompt or a.template or a.approach:
         if src in COMBINED:
             for key in COMBINED[src]:
-                display(select(items, key), a.prompt, a.template)
+                display(select(items, key), a.prompt, a.template, a.approach)
             return
         if not chapter:
             raise ValueError('未找到对应章节，请用 --list 查看章节。')
-        display(chapter, a.prompt, a.template)
+        display(chapter, a.prompt, a.template, a.approach)
         return
     if not a.prefix:raise ValueError('Provide output prefix without extension')
     stem=a.prefix.resolve()
@@ -185,7 +195,7 @@ def run(a):
             if any(not c['drawings'] for c in chosen):
                 raise ValueError('本节未预设配图。请提供本地可编辑 PPTX 或布局 JSON。')
             files=[ROOT/'assets/engineering'/(c['drawings'][0]['fig']+'.json') for c in chosen]
-            caps=[f'图{i}　'+DEMO_TITLES.get(c['id'], c['drawings'][0]['title']) for i,c in enumerate(chosen,1)]
+            caps=[f'图{i}　'+(c['drawings'][0]['title'] if a.figure else DEMO_TITLES.get(c['id'], c['drawings'][0]['title'])) for i,c in enumerate(chosen,1)]
         else:
             files=[source.resolve()]
             if source.suffix.lower()!='.json':raise ValueError('Expected a topic, JSON template or .pptx')
@@ -223,7 +233,9 @@ def run(a):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--list',action='store_true',help='按章节列出提示词与配图')
-    ap.add_argument('--template',action='store_true',help='显示本章写作模板，不制图')
+    ap.add_argument('--figure',help='按本章图样代号或标题选取单幅绘图提示词或演示')
+    ap.add_argument('--approach',help='按本节写法名称输出独立提示词，不制图')
+    ap.add_argument('--template',action='store_true',help='显示本章可选写法，不制图')
     ap.add_argument('source',nargs='?',help='章节名或编号 | 三类示例 | JSON | 已编辑.pptx')
     ap.add_argument('prefix',type=Path,nargs='?',help='新输出前缀')
     ap.add_argument('--prompt',choices=('文字','绘图','图文'),help='显示本章实际提示词，不制图')

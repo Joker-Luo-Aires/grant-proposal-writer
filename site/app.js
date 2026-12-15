@@ -8,7 +8,7 @@
   const {chapters, common, figs, examples, style, how} = window.LIBRARY;
 
   const zip = 'downloads/grant-proposal-writer.zip';
-  const asset = key => window.OFFLINE?.[key] || key;
+  const asset = key => window.OFFLINE?.[key] || key+'?writing';
   const source = (fig,ext) => 'skills/grant-proposal-writer/assets/engineering/'+fig.id+'.'+ext;
   const pages = {figs:'配图总览', examples:'图文示范', style:'风格指南', guide:'使用说明'};
   const main = $('#main'), preview = $('#preview'), search=$('#search'), q=$('#q');
@@ -32,11 +32,14 @@
   forms.push({title:'跨章节通用提示词', html:'<p>章节目录中的写作和绘图提示词可以独立使用。需要统一多个章节的表达，或处理目录外的栏目时，可使用下列提示词。</p>',raw:common.map(p=>p.raw).join(' ')});
   const groups = {examples,style,guide:forms};
   const usage = [
-    '用 $grant-proposal-writer 根据附件撰写研究内容。先写总述，再分项写明待研究的关系、阶段产出及各项之间的联系。',
+    '用 $grant-proposal-writer 根据附件撰写研究内容。先广泛检索经典和最新论文，明确哪些问题还需验证，再根据任务间的联系和篇幅选择写法。',
     '用 $grant-proposal-writer 为这段研究方案绘制技术路线图。先制作可编辑的 PPT，用 PowerPoint 导出高清 PNG，再插入 Word 副本，沿用原题注。'
   ];
   const pad = n => String(n).padStart(2,'0');
-  const markup = t => t.replace(/〔[^〕\n<>]+〕/g, a=>'<mark>'+a+'</mark>');
+  const styleLink = title => 'style/'+(style.findIndex(s=>s.title===title)+1);
+  const evidence = styleLink('哪些任务要先查论文');
+  const structure = styleLink('同一组材料怎样换一种写法');
+  const roles = styleLink('先看图前一句要解释什么');
   const reading = (s,t) => '<div class="reading '+s+'">'+t+'</div>';
   const tag = (ic,shade='') => '<span class="tile '+shade+'">'+icon(ic,19)+'</span>';
   const sideLink = (href,title,act,n='') => '<a '+(act?'class="active" aria-current="page"':'')+' href="#'+href+'"><span>'+esc(title)+'</span>'+(n?'<small>'+n+'</small>':'')+'</a>';
@@ -71,7 +74,7 @@
     const nav=sections.map((s,i)=>'<a href="#chapters/group-'+i+'">'+esc(s.title)+'</a>').join('');
     main.innerHTML='<nav class="jump-groups" aria-label="跳到目录分组">'+nav+'</nav>'+
       '<div class="toc"><div>'+cards[0]+cards[1]+'</div><div>'+cards[2]+'</div><div>'+cards[3]+cards[4]+'</div></div>'+
-      '<div class="toc-notes"><span>按申报书的实际提纲选用，可合并或拆分各节。</span>'+navLink('guide/5','跨章节通用提示词','MessageSquareText')+'</div>';
+      '<div class="toc-notes"><span>按当次提纲合并或拆分各节。</span>'+navLink(evidence,'动笔前查文献')+navLink(structure,'同题改写')+navLink('guide/5','跨章节通用提示词','MessageSquareText')+'</div>';
     return '';
   }
   function chapterMenu(chapter){
@@ -94,7 +97,7 @@
   }
   function exampleHTML(n){
     const body=examples[n-1].html.replace(/<!--FIG:(\d)-->/g,(_,id)=>thumb(sampleFigs[+id-1],'inline-fig'));
-    return body+(n===10?'<p><strong>图7　前期研究条件与数据的图位示例</strong></p>':'');
+    return body+(n===10?'<p><strong>图7　前期工作与验证依据的图位示例</strong></p>':'');
   }
   function exampleBlock(c){
     if(!c.sample&&!c.examples.length)return '';
@@ -111,38 +114,47 @@
     const idx=chapters.indexOf(c), prev=chapters[idx-1], next=chapters[idx+1];
     const jump=(id,label,ic)=>navLink(chapterUrl(c)+'/'+id,label,ic);
     const shortcuts=[jump('writing','写作提示词','PenLine')];
+    shortcuts.push(jump('templates','可选写法','FileText'));
     if(c.drawings.length)shortcuts.push(jump('drawings','绘图与 PPT','Presentation'));
-    shortcuts.push(jump('templates','写作模板','FileText'));
+    if(c.writing.includes('广泛检索'))shortcuts.push(navLink(evidence,'文献检索要求','Search'));
     if(c.examples.length||c.sample)shortcuts.push(jump('examples','同题示范','BookOpen'));
     const head='<header class="chapter-head"><h1>'+esc(brief(c))+'</h1><p>'+esc(c.purpose)+'</p>'+
       '<nav aria-label="本节内容" class="shortcuts">'+shortcuts.join('')+'</nav></header>';
     const writing=promptCard('写作提示词',c.writing,'writing',false,
       '<div class="materials"><strong>参考材料</strong><span>'+esc(c.inputs)+'</span></div>');
-    const templates='<section class="paper templates" id="templates"><h3>写作模板</h3>'+
-      '<p class="hint">将 <mark>〔 〕</mark> 替换为本项目材料，删去不适用的分句和图号。</p>'+
+    const templates='<section class="paper templates" id="templates"><h3>可选写法</h3>'+
+      '<p class="hint">默认根据材料决定顺序和详略。选择下方写法时，会一起复制本节提示词和写法建议。示例仅供阅读。</p>'+
       c.templates.map((a,k)=>'<div class="template" id="template-'+(k+1)+'"><div class="paper-title"><h4>'+esc(a.title)+'</h4>'+
-        copyBtn(a.raw,'复制模板')+'</div>'+reading('body-text',markup(a.html))+'</div>').join('')+'</section>';
+        copyBtn(c.writing+'\n\n本次写法建议　'+a.direction,'复制此写法的提示词')+'</div>'+reading('body-text',a.html)+'</div>').join('')+
+      '<div class="links">'+navLink(structure,'对照同一组材料的不同写法')+'</div></section>';
     const figures=c.drawings.length?'<div id="drawings">'+sectionHeading('绘图提示词与 PPT 模板',navLink('guide/2','插图流程','BookOpen'))+
       c.drawings.map(drawingCard).join('')+'</div>':'';
     const pager='<nav class="pager" aria-label="相邻章节">'+(prev?navLink(chapterUrl(prev),brief(prev),'ArrowLeft'):'<span></span>')+
       (next?'<a href="#'+chapterUrl(next)+'">'+esc(brief(next))+icon('ArrowRight',16)+'</a>':navLink('chapters','返回目录','List'))+'</nav>';
     main.innerHTML='<div class="layout wide chapter">'+chapterMenu(c)+'<div class="content">'+
-      head+writing+figures+templates+exampleBlock(c)+pager+'</div></div>';
+      head+writing+templates+figures+exampleBlock(c)+pager+'</div></div>';
     return c.title;
   }
   function figureCard(n) {
     const f=figs[n-1], related=chaptersForFig(n);
-    return '<section class="paper figure-card">'+thumb(n)+'<div class="caption"><h3>'+esc(figTitles[n-1])+'</h3></div>'+
+    return '<section class="paper figure-card">'+thumb(n)+'<div class="fig-category">'+esc(f.category)+(f.page?' · 图集第 '+f.page+' 页':'')+'</div><div class="caption"><h3>'+esc(figTitles[n-1])+'</h3></div>'+
       '<p>'+esc(f.note)+'</p><div class="figure-links">'+related.map(c=>navLink(chapterUrl(c)+'/fig-'+n,brief(c),'PenLine')).join('')+
       '</div><div class="filebtns">'+download(n,'pptx','下载 PPT','tint')+download(n,'png','PNG')+'</div></section>';
   }
   function gallery(part){
-    const choices=chapters.filter(c=>c.drawings.length);
-    const selected=choices.find(c=>c.id===part);
+    const categories={context:'问题与原理',content:'研究内容',overall:'总体方案',methods:'分项方法',evidence:'前期成果与条件',optional:'按需补充'};
+    const selected=byId.get(part);
     const tab=(id,label,active)=>'<a href="#figs/'+id+'" '+(active?'aria-current="page"':'')+'>'+esc(label)+'</a>';
-    const filter=tab('all','全部',!selected)+choices.map(c=>tab(c.id,c.title,c===selected)).join('');
-    const ids=selected?selected.drawings.map(numberFor):[...new Set(choices.flatMap(c=>c.drawings.map(numberFor)))];
-    main.innerHTML='<div class="gallery-top"><nav class="filters" aria-label="按章节筛选配图">'+filter+'</nav></div>'+
+    const chosen=Object.hasOwn(categories,part)?part:null;
+    const filter=tab('all','常用配图',!chosen&&!selected)+Object.entries(categories).map(([id,label])=>tab(id,label,chosen===id)).join('');
+    const ids=chosen ? figs.map((f,k)=>f.category===categories[chosen]?k+1:0).filter(Boolean) :
+      selected?.drawings.length ? selected.drawings.map(numberFor) : [14,4,12,2,1,10,3,11,5,7,6,13];
+    const blurb=part==='optional'?'创新对照和进度图仅在需要时选用。若正文或已有图已说明关系，可以省去。':
+      '先确定这幅图要解释的问题。点击预览可放大细看，章节链接可查看绘图提示词。';
+    main.innerHTML='<section class="gallery-intro"><div><h1>'+(chosen?categories[chosen]:selected?esc(selected.title):'申请书配图')+'</h1><p>'+blurb+'</p>'+
+      navLink(roles,'如何选图')+'</div><a class="btn solid" id="deck" data-file="downloads/proposal-figures.pptx" download="申请书配图模板.pptx">'+
+      icon('Download',17)+'下载常用图集 · 12 页 PPT</a></section>'+
+      '<div class="gallery-top"><nav class="filters" aria-label="按用途筛选配图">'+filter+'</nav></div>'+
       '<div class="gallery">'+ids.map(figureCard).join('')+'</div>';
     return '配图总览';
   }
@@ -150,7 +162,7 @@
     const articles=groups[page], i=articles[+part-1]?+part:1, entry=articles[i-1];
     let nav='<aside class="paper index"><h2>'+icon('List',18)+'目录</h2><nav aria-label="目录">';
     articles.forEach((a,k)=>{
-      if(page==='style'&&k===7)nav+='<div class="divider"></div>';
+      if(page==='style'&&(k===7||['先辨清段落承担的任务','哪些任务要先查论文','先看图前一句要解释什么'].includes(a.title)))nav+='<div class="divider"></div>';
       nav+=sideLink(page+'/'+(k+1),a.title,i===k+1);
     });
     let html=entry.html, start='', end='';
@@ -230,7 +242,7 @@
     const path=chapterUrl(c), alias=[...c.aliases,c.group].join(' ');
     index.push(['章节',brief(c),c.purpose,path,alias]);
     index.push(['提示词',c.title+' · 写作',c.writing,path+'/writing',alias]);
-    c.templates.forEach((a,k)=>index.push(['模板',a.title,a.raw,path+'/template-'+(k+1),c.title+' '+alias]));
+    c.templates.forEach((a,k)=>index.push(['写法',a.title,a.raw,path+'/template-'+(k+1),c.title+' '+alias]));
     for(const d of c.drawings)index.push(['绘图提示词',c.title+' · '+d.title,d.text,path+'/fig-'+numberFor(d),alias+' 配图']);
     if(c.sample)index.push(['示范',c.title,c.sample,path+'/examples',alias]);
   }
@@ -243,7 +255,7 @@
     const rank=row=>terms.reduce((score,t)=>score+(row[1].toLowerCase()===t?8:row[1].toLowerCase().includes(t)?4:row[4].includes(t)?2:0),row[0]==='章节'?4:0);
     const results=index.filter(row=>terms.every(t=>[row[0],row[1],row[2],row[4]].join(' ').toLowerCase().includes(t)))
       .sort((a,b)=>rank(b)-rank(a));
-    $('#summary').textContent=terms.length?'找到 '+results.length+' 项':'搜索全部提示词、写作模板、配图与指南';
+    $('#summary').textContent=terms.length?'找到 '+results.length+' 项':'搜索全部提示词、可选写法、配图与指南';
     $('#found').innerHTML=results.map(([type,title,body,url])=>{
       const i=terms.length?Math.max(0,body.toLowerCase().indexOf(terms[0])-18):0;
       return '<button class="hit" data-open="'+url+'"><b>'+type+'</b><span><strong>'+esc(title)+'</strong><small>'+(i?'…':'')+esc(body.slice(i,i+78))+'</small></span>'+icon('ChevronRight',16)+'</button>';
@@ -304,7 +316,7 @@
     setTimeout(()=>{btn.innerHTML=previous;btn.classList.remove('done')},1750);
   }
   $$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
-  $('#pack').href=window.OFFLINE?asset(zip):zip+'?chapters';
+  $('#pack').href=asset(zip);
   $('#searchOpen').onclick=find;
   $('#exitSearch').onclick=()=>search.close();
   $('#quit').onclick=()=>preview.close();

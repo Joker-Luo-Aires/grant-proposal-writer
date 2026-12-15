@@ -372,3 +372,16 @@ dialog::backdrop{background:#0d2429a0;backdrop-filter:blur(4px)}
  .legend{display:none}.top-actions .solid{padding:.45rem .55rem}
  .viewer-foot .btn{padding:.4rem .35rem}
 }
+
+/* Show each writing choice with its own context and keep examples distinct. */
+.toc-notes{flex-wrap:wrap}
+.template .body-text p+p{padding:.85rem 1.1rem;border-left:3px solid #a1c6b9;background:#f4f9f7;color:#39534e}
+.template .body-text p+p strong{color:var(--green)}
+.gallery-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+.gallery-intro h1{font-size:1.6rem;line-height:1.6;margin:0}
+.gallery-intro p{font-size:.94rem;line-height:1.75;margin:.28rem 0;color:var(--hint)}
+.gallery-intro .textlink{font-size:.9rem}
+.gallery-intro .btn{flex:none}
+.fig-category{font-size:.8rem;font-weight:600;color:var(--green);margin:1rem 0 -.46rem}
+.article .reading a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:760px){.gallery-intro{flex-direction:column;align-items:start}.gallery-intro h1{font-size:1.35rem}}

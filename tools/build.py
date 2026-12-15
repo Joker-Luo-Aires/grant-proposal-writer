@@ -20,6 +20,7 @@ REF = SKILL / 'references'
 ASSETS = SKILL / 'assets' / 'engineering'
 SITE = ROOT / 'site'
 ARCHIVE = ROOT / 'downloads' / 'grant-proposal-writer.zip'
+DECK = ROOT / 'downloads' / 'proposal-figures.pptx'
 sys.path.insert(0, str(SKILL / 'scripts'))
 from chapters import chapters
 
@@ -42,13 +43,17 @@ def headings(name):
 
 def article(title, body):
     # Resolve local cross-references in the UI, never send visitors to a raw file.
-    plain = re.sub(r'\[([^]\n]+)\]\([^)]+\)', r'\1', body)
+    plain = re.sub(r'\[([^]\n]+)\]\((?!https://)[^)]+\)', r'\1', body)
     html = md.render(plain)
     html = html.replace('<table>', '<div class="table"><table>').replace('</table>', '</table></div>')
     return dict(title=title, html=html, raw=plain.replace('**', '').replace(chr(96), ''))
 
 
 def figures():
+    # Template numbers are stable for links. The order in the deck follows the narrative.
+    order = [10, 3, 11, 1, 2, 4, 12, 14, 5, 7, 6, 13]
+    groups = {'问题与原理': [10, 3, 11], '研究内容': [1], '总体方案': [2],
+              '分项方法': [4, 12, 14, 5, 7], '前期成果与条件': [6, 13], '按需补充': [8, 9]}
     out = []
     rows = [r for r in source('diagram-library').splitlines() if re.match(r'^\| \[\d+ ', r)]
     for n, row in enumerate(rows, 1):
@@ -58,7 +63,9 @@ def figures():
         assert int(code[:2]) == n and code + '.png' in first
         for suffix in ['.png', '.pptx', '.json']:
             assert (ASSETS / (code + suffix)).is_file(), code
-        out.append(dict(id=code, title=title, usage=usage, note=note))
+        category = next(key for key, ids in groups.items() if n in ids)
+        out.append(dict(id=code, title=title, usage=usage, note=note, category=category,
+                        page=order.index(n) + 1 if n in order else None))
     return out
 
 
@@ -76,9 +83,10 @@ def catalog():
     example_names = [e['title'] for e in items['examples']]
     for c in items['chapters']:
         c['examples'] = [example_names.index(name) + 1 for name in c['examples']]
-        c['templates'] = [article(t['title'], t['text']) for t in c['templates']]
+        c['templates'] = [dict(article(t['title'], t['text']), direction=t['direction']) for t in c['templates']]
     items['style'] = [article(*t) for t in headings('house-style') + [headings('diagram-library')[1]] +
-                      [headings('module-map')[-1]] + headings('writing')]
+                      [headings('module-map')[-1]] + headings('writing') + headings('composition') +
+                      headings('literature') + headings('figure-roles')]
     items['how'] = [article(*t) for t in headings('figures')[1:]]
     return items
 
@@ -104,7 +112,8 @@ def github_view(data):
     base = ASSETS.relative_to(ROOT).as_posix()
     skill_path = SKILL.relative_to(ROOT).as_posix()
     body = ['# 基金本子撰写与绘图',
-            '选择申请书中的一节，展开阅读写作提示词和配图，或点击章节名称打开该节完整模板。目录只用于查找，实际标题和顺序以当次申报书为准。',
+            '选择申请书中的一节，展开阅读写作提示词、可选写法和配图。选择一种写法时，可将建议附在提示词后面。章节顺序按当次提纲处理。',
+            f'[查阅文献]({skill_path}/references/literature.md) · [同题改写]({skill_path}/references/composition.md) · [配图选用]({skill_path}/references/figure-roles.md) · [可编辑图集](downloads/proposal-figures.pptx)',
             f'[同题图文示范]({skill_path}/references/paired-example.md) · [行文风格]({skill_path}/references/house-style.md) · [跨章节提示词]({skill_path}/references/prompts.md)']
     current = None
     for c in data['chapters']:
@@ -113,8 +122,9 @@ def github_view(data):
             body.append('## ' + current)
         path = skill_path + '/' + c['file']
         body.append(f"### [{c['title']}]({path})\n\n{c['purpose']}")
-        parts = [f"**参考材料**　{c['inputs']}", '**写作提示词**\n\n'+c['writing'],
-                 f"[查看本节写作模板]({path})"]
+        parts = [f"**参考材料**　{c['inputs']}", '**写作提示词**\n\n'+c['writing']]
+        parts.extend(f"**{t['title']}**　{t['direction']}" for t in c['templates'])
+        parts.append(f"[查看本节写法与示例]({path})")
         for d in c['drawings']:
             basefile = base + '/' + d['fig']
             parts.append(f"**绘图提示词 · {d['title']}**\n\n{d['text']}\n\n"
@@ -133,8 +143,8 @@ def embedded(path):
 def offline(dest):
     # The same app and original PowerPoint previews also work without a web server.
     text = (ROOT / 'index.html').read_text(encoding='utf-8')
-    text = re.sub(r'(site/[a-z]+\.(?:css|js))\?chapters"', r'\1"', text)
-    files = {f.relative_to(ROOT).as_posix(): embedded(f) for f in [ARCHIVE, *ASSETS.glob('*')] if f.is_file()}
+    text = re.sub(r'(site/[a-z]+\.(?:css|js))\?writing"', r'\1"', text)
+    files = {f.relative_to(ROOT).as_posix(): embedded(f) for f in [ARCHIVE, DECK, *ASSETS.glob('*')] if f.is_file()}
     css = (SITE / 'main.css').read_text(encoding='utf-8')
     text = text.replace('<link rel="stylesheet" href="site/main.css">', '<style>' + css + '</style>')
     for name in ('mark.svg', 'desk.svg'):

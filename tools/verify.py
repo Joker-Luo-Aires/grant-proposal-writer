@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 
-from build import ARCHIVE, ASSETS, ROOT, SITE, SKILL, catalog
+from build import ARCHIVE, DECK, ASSETS, ROOT, SITE, SKILL, catalog
 from chapters import select
 
 
@@ -50,6 +50,16 @@ def verify():
     for entry in data['figs']:
         check_ppt(ASSETS / (entry['id'] + '.pptx'))
         require((ASSETS / (entry['id'] + '.png')).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), entry['id'])
+    check_ppt(DECK)
+    with zipfile.ZipFile(DECK) as z:
+        slide_paths = {name for name in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml', name)}
+        main = [f for f in data['figs'] if f['page']]
+        require(sorted(f['page'] for f in main) == list(range(1, len(slide_paths)+1)), 'Missing slide in gallery')
+        for f in main:
+            page = z.read(f"ppt/slides/slide{f['page']}.xml")
+            require(page.count(b'<p:grpSp>') >= 2, f['id'] + ' needs editable groups')
+            with zipfile.ZipFile(ASSETS / (f['id'] + '.pptx')) as one:
+                require(page == one.read('ppt/slides/slide1.xml'), 'Stale slide for ' + f['id'])
     chapters = data['chapters']
     require({d['fig'] for c in chapters for d in c['drawings']} == {f['id'] for f in data['figs']},
             'Some diagrams are missing or unattached')
@@ -61,11 +71,17 @@ def verify():
         for key in [c['id'], c['number'], c['title'], *c['aliases']]:
             require(select(chapters, key) is c, f'Ambiguous chapter key {key}')
         require(c['title'] in c['writing'] and all(t['raw'].strip() for t in c['templates']), c['id'])
+        require(len(c['templates']) >= 2 and all(
+            t['direction'] and '示例' not in t['direction'] and '〔' not in t['raw'] for t in c['templates']
+        ), 'Check optional approaches in ' + c['id'])
+        if c['id'] in {'plan', 'content', 'review'}:
+            require(all(w in c['writing'] for w in ('广泛检索', '经典论文', '最新论文', '原文', '检索受限')),
+                    'Missing evidence instructions in ' + c['id'])
         for d in c['drawings']:
             require(all(w in d['text'] for w in ['可编辑', 'PPTX', 'PNG', 'Word', '禁止 AI']), d['title'])
     count = sum(len(c['templates']) for c in chapters)
     graphs = sum(len(c['drawings']) for c in chapters)
-    print(f"Verified {len(files)} skill files, {len(chapters)} chapters, {count} writing templates, "
+    print(f"Verified {len(files)} skill files, {len(chapters)} chapters, {count} writing approaches, "
           f"{graphs} figure prompts, {len(data['figs'])} PowerPoint examples.")
 
 

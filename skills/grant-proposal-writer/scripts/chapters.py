@@ -23,8 +23,8 @@ def chapters():
             kind, _, label = heading.partition(' · ')
             if kind == '写作提示词':
                 c['writing'] = body
-            elif kind == '写作模板':
-                c['templates'].append(dict(title=label, text=body))
+            elif kind == '组织方式':
+                c['templates'].append(dict(title=label, text=body, direction=body.split('\n\n**示例**')[0]))
             elif kind == '绘图提示词':
                 prompt, links = body.rsplit('\n\n', 1)
                 fig = re.search(r'assets/engineering/([a-z0-9-]+)\.pptx', links)[1]
@@ -65,8 +65,14 @@ COMBINED = {
 }
 
 
-def display(chapter, mode=None, template=False):
+def display(chapter, mode=None, template=False, approach=None):
     title = chapter['title']
+    if approach:
+        picked = next((t for t in chapter['templates'] if approach == t['title']), None)
+        if not picked:
+            raise ValueError('可选写法为 ' + ' / '.join(t['title'] for t in chapter['templates']))
+        print(chapter['writing']+'\n\n本次写法建议　'+picked['direction'])
+        return
     if mode in ('文字', '图文'):
         print(f'【写作提示词 · {title}】\n{chapter["writing"]}\n')
     if template:

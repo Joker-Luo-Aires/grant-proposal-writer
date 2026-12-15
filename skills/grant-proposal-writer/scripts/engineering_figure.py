@@ -84,10 +84,37 @@ def make_ppt(specs,dest,regular=None,bold=None):
         seen=set()
         used=set()
         slots=set()
+        group_name=None
+        def finish_group():
+            if group_name:
+                members=list(slide.shapes)[group_pos:]
+                if not members:raise ValueError('Empty group '+group_name)
+                slide.shapes.add_group_shape(members).name=group_name
         for kind,key,coord,*style in d['layout']:
             if key in seen:
                 raise ValueError('Duplicate key '+key)
             seen.add(key)
+            if kind=='group':
+                finish_group()
+                group_name=key
+                group_pos=len(slide.shapes)
+                continue
+            if kind=='path':
+                # Edit points directly in PowerPoint. No raster or SVG backgrounds.
+                fill,stroke,sw,closed=style
+                pts=[point(*p) for p in coord]
+                pen=slide.shapes.build_freeform(*pts[0])
+                pen.add_line_segments(pts[1:],close=bool(closed))
+                sh=pen.convert_to_shape()
+                sh.name=key
+                sh.shadow.inherit=False
+                if fill=='none':
+                    sh.fill.background()
+                else:
+                    sh.fill.solid()
+                    sh.fill.fore_color.rgb=rgb(fill)
+                line_style(sh,stroke,sw*scale)
+                continue
             if kind=='line':
                 c,sw,arr,dash,tip=style
                 if len(coord)<2:
@@ -138,7 +165,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                     used.add(key)
                     continue
                 kind='box'
-                style=['#F9FBFD','#81909D',2,24,0,'#566777',1]
+                style=style or ['#F9FBFD','#81909D',2,24,0,'#566777',1]
             fill,stroke,sw,fs,b,c,dash,*alignment=style
             if kind=='text':
                 if key not in labels:raise ValueError('Missing text '+key)
@@ -184,6 +211,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 ea=parse_xml(f'<a:ea {nsdecls("a")}/>')
                 ea.set('typeface',fo.name)
                 rpr.append(ea)
+        finish_group()
         if set(labels)-used or set(images)-slots:
             raise ValueError('Unused text or images '+str((set(labels)-used)|(set(images)-slots)))
     prs.save(dest)

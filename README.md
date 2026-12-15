@@ -2,7 +2,7 @@
 
 **[打开在线模板库](https://joker-luo-aires.github.io/grant-proposal-writer/)**　·　[下载 Skill 压缩包](https://joker-luo-aires.github.io/grant-proposal-writer/downloads/grant-proposal-writer.zip)　·　[在 GitHub 直接阅读](LIBRARY.md)
 
-按申请书目录选择章节。点击章节名称可查看对应的写作提示词、参考材料、段落模板和配图。需要直接使用时，点击目录行右侧的复制图标即可。实际标题、编号、顺序与篇幅遵循当次申报提纲。仅做科研项目申请书的撰写、改写和配图，不提供专家评审或打分。
+按申请书目录选择章节。点击章节名称可查看对应的写作提示词、参考材料、可选写法和配图。需要直接使用时，点击目录行右侧的复制图标即可。实际标题、编号、顺序与篇幅遵循当次申报提纲。仅做科研项目申请书的撰写、改写和配图，不提供专家评审或打分。
 
 [![Grant Proposal Writer 的申请书章节目录](site/preview.jpg)](https://joker-luo-aires.github.io/grant-proposal-writer/)
 
@@ -16,7 +16,9 @@
 | 研究基础与条件 | [研究基础](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/basis) · [可行性分析与风险应对](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/feasibility) · [工作条件](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/conditions) · [在研与结题项目](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/projects) |
 | 补充说明 | [经费预算说明](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/budget) · [其他需要说明的情况](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/notes) |
 
-[20 个章节入口](skills/grant-proposal-writer/SKILL.md)共含 20 条写作提示词、30 组写作模板和 12 条绘图提示词。另有 [9 套可编辑 PPT](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all) 和 [跨章节通用提示词](https://joker-luo-aires.github.io/grant-proposal-writer/#guide/5)。按 `/` 可搜索章节和常用名称。搜索与复制在浏览器内完成，无需上传材料。
+[20 个章节入口](skills/grant-proposal-writer/SKILL.md)共含 20 条写作提示词、45 种可选写法和 17 条绘图提示词。另有 [12 页可编辑 PPT 图集](downloads/proposal-figures.pptx)、[2 张按需补充图](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/optional)、[各页预览](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all) 和 [跨章节通用提示词](https://joker-luo-aires.github.io/grant-proposal-writer/#guide/5)。按 `/` 可搜索章节和常用名称。搜索与复制在浏览器内完成，无需上传材料。
+
+撰写研究内容、研究方案和综述前先[广泛检索经典与新近论文](skills/grant-proposal-writer/references/literature.md)。根据证据和篇幅[选择段落顺序与层次](skills/grant-proposal-writer/references/composition.md)。章节页可复制默认提示词，也可附加所选写法的建议。示范正文不会混入提示词。按[五种配图用途](skills/grant-proposal-writer/references/figure-roles.md)选择版式，原创示例使用虚构课题，结果及设备照片图位需换成真实证据。
 
 合并栏目可组合使用对应章节。例如，“研究基础与可行性分析”先选研究基础整理前期证据，再用可行性分析与风险应对说明关键步骤和备选方案，沿用原表单标题。
 
@@ -26,7 +28,7 @@
 2. 在新会话中提供申请书提纲和研究材料，指定要写的章节。可参考下面两条指令。
 
 ```text
-用 $grant-proposal-writer 只修改研究内容，保留其余章节原文。先总述各项联系，再按题目分别写出待研究关系、阶段结果和后续用途。
+用 $grant-proposal-writer 只修改研究内容，保留其余章节原文。先广泛检索相关经典和最新论文，辨清已有结论与待验证问题。根据各项关系和篇幅组织段落，保留原有标题。
 ```
 
 ```text
@@ -43,7 +45,9 @@
 python skills/grant-proposal-writer/scripts/grant_figure.py --list
 python skills/grant-proposal-writer/scripts/grant_figure.py 摘要 --prompt 文字
 python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --prompt 图文
+python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --figure 14-fusion --prompt 绘图
 python skills/grant-proposal-writer/scripts/grant_figure.py 创新点 --template
+python skills/grant-proposal-writer/scripts/grant_figure.py 研究内容 --approach "一个问题压成一段"
 ```
 
 ## 本地绘图

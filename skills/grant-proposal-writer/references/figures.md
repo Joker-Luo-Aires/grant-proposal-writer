@@ -2,7 +2,7 @@
 
 ## 按正文位置选图
 
-从[章节目录](module-map.md)进入对应章节。立项依据可对照已有路径，内容图交代任务关系，方案图展开输入、方法、对照和判据，创新点图用相同条件比较变化。年度计划图展示任务阶段，前期成果和工作条件只使用可核实证据。按需选用[配图库](diagram-library.md)，不规定图数。
+从[章节目录](module-map.md)选择本节。按[图在正文中的作用](figure-roles.md)选择场景与原理、内容关系、总体方案、分项方法、前期成果与条件的版式。创新和进度图仅按需补充。按正文主次查[配图库](diagram-library.md)，不限图数。
 
 ## 每次绘图都要做到
 
@@ -21,15 +21,17 @@
 ```powershell
 python scripts/grant_figure.py --list
 python scripts/grant_figure.py 摘要 --prompt 文字
+python scripts/grant_figure.py 技术路线 --approach "从命题到反例"
 python scripts/grant_figure.py 研究内容 --prompt 图文
 python scripts/grant_figure.py "研究方案（技术路线）" --prompt 绘图
+python scripts/grant_figure.py 技术路线 --figure 14-fusion --prompt 绘图
 python scripts/grant_figure.py 创新点 --prompt 文字
 python scripts/grant_figure.py 三类示例 D:/work/示范
 python scripts/grant_figure.py D:/work/本项目.json D:/work/研究内容 --word D:/work/正文副本.docx --caption "图2　研究内容与目标" --mm 145
 python scripts/grant_figure.py D:/work/修改后.pptx D:/work/第二版 --word D:/work/示范.docx --keep-captions
 ```
 
-- 加 `--prompt` 只输出对应章节文字、绘图或图文提示词，输出图文时各条独立选用。加 `--template` 可查看该章写作模板。省略查询选项并传入输出前缀时，有图样的章节按第一幅配图生成内置演示，不可将演示内容当成申请人材料。正式绘图用修改好的 JSON，或用代码创建项目专用的可编辑 PPTX 后直接传入路径。多页项目优先准备一份完整 PPT，按图序一次插入。使用已有 PPT 时源文件保持原位，交付时连同它一起提供。
+- 加 `--prompt` 只输出对应章节文字、绘图或图文提示词，输出图文时各条独立选用。加 `--template` 可查看该章可选写法与示例。指定 `--approach` 和写法名称，仅复制本章提示词与写作建议。省略查询选项并传入输出前缀时，有图样的章节默认按第一幅配图生成内置演示。用 --figure 可单选本节图样。三类示例专门演示研究内容、总体方案及可选的创新对照，不可将演示内容当成申请人材料。正式绘图用修改好的 JSON，或用代码创建项目专用的可编辑 PPTX 后直接传入路径。多页项目优先准备一份完整 PPT，按图序一次插入。使用已有 PPT 时源文件保持原位，交付时连同它一起提供。
 - 在工作副本中按顺序放置独占一段的 `[[图1]]`、`[[图2]]` 等。数字为源 PPT 页序，正式图号由题注决定。保留原有题注时用 `--keep-captions`，否则用 `--caption` 逐页传入完整图号和题名。无现成标记时由助手对照正文在副本中准备，勿让用户自行插图。新建副本不得覆盖原件。脚本找不到唯一插图点时停止并报告，不能默默追加到文末。
 - 保持页数、顺序与图意对应时，用已插图 Word 和改过的 PPT 重跑。按内置图对象名更新图片，保留段落、编号和题注。图序改变、增删页、表格内或多栏版面，先在副本中重新对齐插图位置，按实际栏宽指定尺寸或做定向插入。已有图题的改字需单独处理。脚本写出的同前缀 JSON 是核对清单，记录图页、原生对象数与文件哈希，不用于绘图。
 - 简版技术路线可用 [分层样例](../assets/route.json)，进度图用 [时间条样例](../assets/engineering/09-schedule.json)，同样先保存 PPTX。分层的 rows 每行 1 至 3 项，link 为从上一行进入本行的 solid、dashed 或 none。多对多关系需自定义连线。进度图 periods 和 tasks 指明时段与任务，start 和 end 为从 1 开始含两端的序号。
