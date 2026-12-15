@@ -1,0 +1,232 @@
+"""科研本子配图。研究内容 / 研究方案（技术路线） / 创新点。保存可编辑 PPTX 后用 PowerPoint 导出，再将 PNG 嵌入 Word。"""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import shutil
+import sys
+import zipfile
+from xml.etree import ElementTree as ET
+
+ROOT=Path(__file__).resolve().parents[1]
+CHAPTERS={'研究内容': ('01-logic','研究目标与研究内容的对应关系'),
+          '研究方案（技术路线）': ('02-plan','总体研究方案与技术路线'),
+          '创新点': ('08-innovation','已有方法与拟议方法的区别及检验依据')}
+ALIASES={'研究方案':'研究方案（技术路线）','技术路线':'研究方案（技术路线）',
+         '研究方案(技术路线)':'研究方案（技术路线）','特色与创新':'创新点'}
+def name(x):return ALIASES.get(x,x)
+def prompt(key,mode):
+    raw=(ROOT/'references/prompts.md').read_text(encoding='utf8')
+    sections=dict(x.split('\n',1) for x in raw.split('\n## ')[1:])
+    for prefix,common in [('文字','文字总提示词'),('绘图','绘图总提示词')]:
+        if mode in (prefix,'图文'):
+            print('【'+prefix+' · '+key+'】')
+            print(sections[common].strip(),'\n')
+            print(sections[prefix+' · '+key].strip(),'\n')
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def check_deck(deck):
+    from pptx import Presentation
+    from pptx.enum.shapes import MSO_SHAPE_TYPE
+    if deck.suffix.lower()!='.pptx' or str(deck).startswith(('\\\\','//')):
+        raise ValueError('Use a local .pptx')
+    with zipfile.ZipFile(deck) as z:
+        for n in z.namelist():
+            if n.lower().endswith('vbaproject.bin'):
+                raise ValueError('Macros are not supported')
+            if n.endswith('.rels'):
+                for obj in ET.fromstring(z.read(n)):
+                    if obj.get('TargetMode')=='External' and not obj.get('Type','').endswith('/hyperlink'):
+                        raise ValueError('Embed all source materials locally')
+    p=Presentation(deck)
+    def leaves(shapes):
+        for s in shapes:
+            if s.shape_type==MSO_SHAPE_TYPE.GROUP:yield from leaves(s.shapes)
+            else:yield s
+    counts=[]
+    for slide in p.slides:
+        ss=list(leaves(slide.shapes))
+        native=[s for s in ss if s.has_table or s.has_chart or s.shape_type in
+                (MSO_SHAPE_TYPE.AUTO_SHAPE,MSO_SHAPE_TYPE.LINE,MSO_SHAPE_TYPE.TEXT_BOX,MSO_SHAPE_TYPE.FREEFORM)]
+        if len(native)<2 and not any(s.has_chart or s.has_table for s in native):
+            raise ValueError('Need editable PowerPoint shapes, text, connectors, tables or charts')
+        if any(s.shape_type==MSO_SHAPE_TYPE.PICTURE and s.width*s.height>.8*p.slide_width*p.slide_height for s in ss):
+            raise ValueError('Do not use an image as the diagram')
+        counts.append(len(native))
+    if not counts:raise ValueError('Empty presentation')
+    return counts
+
+def export(deck,stem,pixels):
+    # The PowerPoint file on disk is always the only rendering input.
+    if sys.platform!='win32':
+        raise RuntimeError('PowerPoint export requires desktop PowerPoint on Windows. The editable PPTX is retained.')
+    ps=Path(__file__).with_name('export.ps1')
+    subprocess.run([shutil.which('pwsh.exe') or 'powershell.exe','-NoProfile','-NonInteractive','-File',str(ps),
+                    '-Deck',str(deck),'-Stem',str(stem),'-Pixels',str(pixels)],check=True,timeout=240)
+
+def embed(word,out,files,captions,mm):
+    from docx import Document
+    from docx.shared import Mm,Pt,RGBColor
+    from docx.oxml.ns import qn
+    from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
+    from PIL import Image
+    doc=Document(word) if word else Document()
+    if not word:
+        s=doc.sections[0]
+        s.page_width,s.page_height=Mm(210),Mm(297)
+        s.left_margin=s.right_margin=Mm(26)
+        s.top_margin=s.bottom_margin=Mm(23)
+    limit=min(min((s.page_width or Mm(210))-(s.left_margin or Mm(26))-(s.right_margin or Mm(26)) for s in doc.sections),Mm(mm))
+    high=min((s.page_height or Mm(297))-(s.top_margin or Mm(23))-(s.bottom_margin or Mm(23))-Mm(28) for s in doc.sections)
+    if min(high,limit)<=0:raise ValueError('Check margins')
+    known={x._inline.docPr.get('name') for x in doc.inline_shapes if x._inline.docPr.get('name','').startswith('GrantFigure-')}
+    expected={f'GrantFigure-{i:02d}' for i in range(1,len(files)+1)}
+    if known and known!=expected:
+        raise ValueError('Slide count differs from the previously inserted set. Use an updated copy with dedicated markers.')
+    changes=[]
+    for i,(png,caption) in enumerate(zip(files,captions),1):
+        tag=f'[[图{i}]]'
+        ident=f'GrantFigure-{i:02d}'
+        anchors=[p for p in doc.paragraphs if p.text.strip()==tag]
+        extant=[x for x in doc.inline_shapes if x._inline.docPr.get('name')==ident]
+        if word and len(anchors)+len(extant)!=1:
+            raise ValueError(f'Expected one dedicated paragraph {tag} or one previously inserted image {ident}')
+        with Image.open(png) as im:
+            width=min(limit,round(high*im.width/im.height))
+            im.verify()
+        if extant:
+            item=extant[0]
+            # Change only this relationship. Keep caption, paragraph and placement intact.
+            rid=item._inline.graphic.graphicData.pic.blipFill.blip.get(qn('r:embed'))
+            new_id,_=doc.part.get_or_add_image(str(png))
+            item._inline.graphic.graphicData.pic.blipFill.blip.set(qn('r:embed'),new_id)
+            if rid!=new_id and not doc._element.xpath('.//a:blip[@r:embed="'+rid+'"]'):
+                doc.part.drop_rel(rid)
+            if item._inline.docPr.get('descr') and not caption:caption=item._inline.docPr.get('descr')
+            width=min(width,item.width)
+            with Image.open(png) as im:
+                item.width=int(width)
+                item.height=round(width*im.height/im.width)
+            changes.append('refreshed')
+        else:
+            p=anchors[0] if word else doc.add_paragraph()
+            if p._p.xpath('.//w:drawing|.//w:bookmarkStart|.//w:fldChar|.//w:hyperlink|.//w:sectPr|.//w:commentRangeStart'):
+                raise ValueError('Use a dedicated marker paragraph with no existing content or fields')
+            p.clear()
+            p.alignment=Align.CENTER
+            pf=p.paragraph_format
+            pf.left_indent=pf.right_indent=pf.first_line_indent=Pt(0)
+            pf.keep_together=True
+            pf.keep_with_next=True
+            pf.space_before=pf.space_after=Pt(4)
+            pf.line_spacing=1.0
+            if not word and i>1:pf.page_break_before=True
+            item=p.add_run().add_picture(str(png),width=int(width))
+            if caption:
+                cp=doc.add_paragraph(style='Caption' if 'Caption' in doc.styles else 'Normal')
+                p._p.addnext(cp._p)
+                cp.alignment=Align.CENTER
+                fmt=cp.paragraph_format
+                fmt.keep_with_next=False
+                fmt.first_line_indent=Pt(0)
+                fmt.space_before=Pt(1)
+                fmt.space_after=Pt(6)
+                fmt.line_spacing=1.15
+                r=cp.add_run(caption)
+                r.font.name='Times New Roman'
+                r._element.rPr.rFonts.set(qn('w:eastAsia'),'宋体')
+                r.font.color.rgb=RGBColor(0,0,0)
+                r.italic=False
+                r.bold=True
+                r.font.size=Pt(10.5)
+            changes.append('inserted')
+        item._inline.docPr.set('name',ident)
+        if caption:item._inline.docPr.set('descr',caption)
+    buffer=io.BytesIO()
+    doc.save(buffer)
+    check=Document(buffer)
+    for i,png in enumerate(files,1):
+        obj,=[s for s in check.inline_shapes if s._inline.docPr.get('name')==f'GrantFigure-{i:02d}']
+        rid=obj._inline.graphic.graphicData.pic.blipFill.blip.get(qn('r:embed'))
+        if check.part.related_parts[rid].blob!=png.read_bytes():
+            raise ValueError('Word image mismatch')
+    with out.open('xb') as f:f.write(buffer.getvalue())
+    return changes
+
+def run(a):
+    src=name(a.source)
+    if a.prompt:
+        if src not in CHAPTERS:raise ValueError('Use one of '+', '.join(CHAPTERS))
+        prompt(src,a.prompt)
+        return
+    if not a.prefix:raise ValueError('Provide output prefix without extension')
+    stem=a.prefix.resolve()
+    if stem.suffix.lower() in ('.pptx','.png','.docx'):raise ValueError('Use a prefix without extension')
+    def path(ext):return Path(str(stem)+ext)
+    word=a.word.resolve() if a.word else None
+    if word and (not word.is_file() or word.suffix.lower()!='.docx'):
+        raise ValueError('Provide a local .docx with marker paragraphs')
+    if not 25<=a.mm<=220 or not 1200<=a.pixels<=6000:raise ValueError('Check mm or pixels')
+    source=Path(src)
+    existing=source.suffix.lower()=='.pptx'
+    if existing:
+        deck=source.resolve()
+        counts=check_deck(deck)
+        total=len(counts)
+        caps=['']*total if word else [f'图{i+1}　{deck.stem}' for i in range(total)]
+    else:
+        if src in CHAPTERS or src=='三类示例':
+            data=list(CHAPTERS.values()) if src=='三类示例' else [CHAPTERS[src]]
+            files=[ROOT/'assets/engineering'/(n+'.json') for n,_ in data]
+            caps=[f'图{i}　{c}' for i,(_,c) in enumerate(data,1)]
+        else:
+            files=[source.resolve()]
+            if source.suffix.lower()!='.json':raise ValueError('Expected a topic, JSON template or .pptx')
+            caps=['图1　'+source.stem]
+        deck=path('.pptx')
+        total=len(files)
+    if a.caption:caps=a.caption
+    if a.keep_captions:
+        if not word or a.caption:raise ValueError('--keep-captions requires --word and no --caption')
+        caps=['']*total
+    if len(caps)!=total:raise ValueError('Supply one full caption per slide')
+    pngs=[path(f'-{i+1:02d}.png') for i in range(total)]
+    doc=path('.docx')
+    log=path('.json')
+    for file in pngs+[doc,log]+([] if existing else [deck]):
+        if file.exists():raise FileExistsError('Output exists. Use a new prefix: '+str(file))
+    stem.parent.mkdir(parents=True,exist_ok=True)
+    if not existing:
+        from engineering_figure import make_ppt
+        make_ppt(files,deck,a.font,a.bold)
+        counts=check_deck(deck)
+    print('PowerPoint',deck,flush=True)
+    digest=sha(deck)
+    export(deck,stem,a.pixels)
+    if sha(deck)!=digest:raise ValueError('PPTX changed while exporting. Save, then retry.')
+    if word and existing and not a.keep_captions and not a.caption:
+        caps=[f'图{i+1}　{deck.stem}' for i in range(total)]
+    changes=embed(word,doc,pngs,caps,a.mm)
+    record=dict(pptx=deck.name,source_sha256=digest,renderer='Microsoft PowerPoint Slide.Export',
+        slides=[dict(slide=i+1,objects=n,png=p.name,sha256=sha(p),word=changes[i])
+                for i,(n,p) in enumerate(zip(counts,pngs))],docx=doc.name,docx_sha256=sha(doc))
+    log.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf8')
+    print(*pngs,doc,log,sep='\n')
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('source',help='研究内容 | 研究方案（技术路线） | 创新点 | 三类示例 | JSON | 已编辑.pptx')
+    ap.add_argument('prefix',type=Path,nargs='?',help='新输出前缀')
+    ap.add_argument('--prompt',choices=('文字','绘图','图文'),help='显示本章实际提示词，不制图')
+    ap.add_argument('--word',type=Path,help='含 [[图1]] 等独立占位段落的副本，或此前生成的 Word')
+    ap.add_argument('--caption',action='append',help='含图号的完整题注，按每页顺序重复传入')
+    ap.add_argument('--keep-captions',action='store_true',help='沿用已有题注')
+    ap.add_argument('--mm',type=float,default=150)
+    ap.add_argument('--pixels',type=int,default=2400)
+    ap.add_argument('--font')
+    ap.add_argument('--bold')
+    try:run(ap.parse_args())
+    except Exception as e:sys.exit('未完成配图流程。'+str(e))

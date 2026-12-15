@@ -1,0 +1,4 @@
+interface:
+  display_name: "基金本子撰写与绘图"
+  short_description: "撰写研究内容、研究方案（技术路线）和创新点，制作可编辑 PPT 并导图插入 Word"
+  default_prompt: "用 $grant-proposal-writer 依据我的材料撰写研究内容、研究方案（技术路线）和创新点。所需配图先制作可编辑 PPT，由 PPT 导出图片后插入 Word 副本。"

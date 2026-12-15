@@ -1,0 +1,189 @@
+"""Build a native PowerPoint drawing. No raster or parallel figure rendering."""
+from pathlib import Path
+import json
+from PIL import Image
+from pptx import Presentation
+from pptx.util import Pt
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN, MSO_AUTO_SIZE
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.dml.color import RGBColor
+from pptx.oxml import parse_xml
+from pptx.oxml.ns import nsdecls, qn
+import layout as lay
+
+def rgb(c):
+    return RGBColor.from_string(c.lstrip('#').upper())
+
+def line_style(shape,c,width,dash=False):
+    ln=shape.line
+    if not c or c=='none':
+        ln.fill.background()
+        return
+    ln.color.rgb=rgb(c)
+    ln.width=Pt(width)
+    if dash:
+        ln.dash_style=MSO_LINE_DASH_STYLE.DASH
+
+def simple(doc):
+    s=lay.schedule(doc) if 'periods' in doc else lay.diagram(doc)
+    d={'layout':[], 'text':{}, 'size':[lay.W,s.height]}
+    for n,(kind,a) in enumerate(s.items):
+        k='part'+str(n)
+        if kind=='box':
+            key,x,y,w,h,fill,border,_=a
+            obj=['box',key,[x,y,w,h],fill,border or 'none',1.7,24,0,lay.INK,0]
+        elif kind=='text':
+            x,cy,w,t,sz,c,bold,_,align=a
+            d['text'][k]=t
+            obj=['text',k,[x,cy-sz*.68,w,sz*1.36],'none','none',1,sz,bold,c,0,align]
+        else:
+            x,y,y2,*_,dash=a
+            obj=['line',k,[[x,y],[x,y2]],lay.INK,3,1,dash,12]
+        d['layout'].append(obj)
+    return d
+
+def make_ppt(specs,dest,regular=None,bold=None):
+    lay.FONT=lay.choose_font(regular,bold)
+    lay.font.cache_clear()
+    data=[]
+    for f in specs:
+        d=json.loads(f.read_text(encoding='utf-8-sig'))
+        if 'layout' not in d:
+            d=simple(d)
+        w,h=d['size']
+        if min(w,h)<100 or max(w,h)>5200 or max(w/h,h/w)>8:
+            raise ValueError('Check canvas size or split into several figures')
+        data.append((f,d))
+    prs=Presentation()
+    ratio=sorted(d['size'][1]/d['size'][0] for f,d in data)[len(data)//2]
+    width=min(840,3600/ratio)
+    height=width*ratio
+    prs.slide_width,prs.slide_height=Pt(width),Pt(height)
+    prs.core_properties.title=dest.stem
+    prs.core_properties.author=''
+    prs.core_properties.last_modified_by=''
+    for f,d in data:
+        slide=prs.slides.add_slide(prs.slide_layouts[6])
+        slide._element.cSld.set('name',f.stem)
+        slide.background.fill.solid()
+        slide.background.fill.fore_color.rgb=rgb('FFFFFF')
+        w,h=d['size']
+        sx,sy=width/w,height/h
+        scale=min(sx,sy)
+        # Keep the physical aspect ratio for diagrams with evidence, axes or circles.
+        if max(sx,sy)/scale>1.25 or any(k[0] in ('circle','image') for k in d['layout']):
+            sx=sy=scale
+        mx,my=(width-w*sx)/2,(height-h*sy)/2
+        def point(x,y):
+            if not (0<=x<=w+.01 and 0<=y<=h+.01):
+                raise ValueError(f'Point outside canvas: {key} ({x}, {y})')
+            return Pt(mx+x*sx),Pt(my+y*sy)
+        labels=d['text']
+        images=d.get('images',{})
+        seen=set()
+        used=set()
+        slots=set()
+        for kind,key,coord,*style in d['layout']:
+            if key in seen:
+                raise ValueError('Duplicate key '+key)
+            seen.add(key)
+            if kind=='line':
+                c,sw,arr,dash,tip=style
+                if len(coord)<2:
+                    raise ValueError('Missing endpoints '+key)
+                if sw>=10 and arr and len(coord)==2 and (coord[0][0]==coord[1][0] or coord[0][1]==coord[1][1]):
+                    (a,b),(x,y)=coord
+                    point(a,b);point(x,y)
+                    if x==a:
+                        geo=(a-sw*.78,min(b,y),sw*1.56,abs(b-y))
+                        form=MSO_SHAPE.DOWN_ARROW if y>b else MSO_SHAPE.UP_ARROW
+                    else:
+                        geo=(min(a,x),b-sw*.78,abs(a-x),sw*1.56)
+                        form=MSO_SHAPE.RIGHT_ARROW if x>a else MSO_SHAPE.LEFT_ARROW
+                    u,v,r,t=geo
+                    sh=slide.shapes.add_shape(form,*point(u,v),Pt(r*sx),Pt(t*sy))
+                    sh.fill.solid();sh.fill.fore_color.rgb=rgb(c)
+                    sh.line.fill.background()
+                    sh.shadow.inherit=False
+                    sh.name=key
+                    continue
+                for j,(start,end) in enumerate(zip(coord,coord[1:])):
+                    if start==end:raise ValueError('Zero length line '+key)
+                    ln=slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,*point(*start),*point(*end))
+                    ln.name=f'{key}.{j+1}'
+                    line_style(ln,c,sw*scale,dash)
+                    ln.shadow.inherit=False
+                    if arr and j==len(coord)-2:
+                        t='lg' if tip>4*sw else 'med'
+                        ln.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd {nsdecls("a")} type="triangle" w="med" len="{t}"/>'))
+                continue
+            x,y,r,t=coord
+            if min(r,t)<=0:raise ValueError('Invalid size '+key)
+            point(x+r,y+t)
+            rect=(*point(x,y),Pt(r*sx),Pt(t*sy))
+            if kind=='image':
+                slots.add(key)
+                if images.get(key):
+                    src=images[key]
+                    if src.startswith(('//','\\\\','http:','https:')):
+                        raise ValueError('Local source only')
+                    src=f.parent/src
+                    with Image.open(src,formats=['PNG','JPEG']) as im:
+                        iw,ih=im.size
+                    factor=min(r*sx/iw,t*sy/ih)
+                    ww,hh=iw*factor,ih*factor
+                    sh=slide.shapes.add_picture(str(src),Pt(mx+(x+r/2)*sx-ww/2),Pt(my+(y+t/2)*sy-hh/2),Pt(ww),Pt(hh))
+                    sh.name=key
+                    used.add(key)
+                    continue
+                kind='box'
+                style=['#F9FBFD','#81909D',2,24,0,'#566777',1]
+            fill,stroke,sw,fs,b,c,dash,*alignment=style
+            if kind=='text':
+                if key not in labels:raise ValueError('Missing text '+key)
+                sh=slide.shapes.add_textbox(*rect)
+            else:
+                shape={'box':MSO_SHAPE.RECTANGLE,'round':MSO_SHAPE.ROUNDED_RECTANGLE,
+                       'diamond':MSO_SHAPE.DIAMOND,'circle':MSO_SHAPE.OVAL}[kind]
+                sh=slide.shapes.add_shape(shape,*rect)
+                if kind=='round':sh.adjustments[0]=.06
+            sh.name=key
+            sh.shadow.inherit=False
+            if fill=='none':
+                sh.fill.background()
+            else:
+                sh.fill.solid()
+                sh.fill.fore_color.rgb=rgb(fill)
+            line_style(sh,stroke,sw*scale,dash)
+            if key not in labels:
+                continue
+            used.add(key)
+            lines,fs=lay.fit_text(labels[key],r,t,fs,b,kind)
+            size=fs*scale
+            tf=sh.text_frame
+            tf.clear()
+            tf.auto_size=MSO_AUTO_SIZE.NONE
+            tf.word_wrap=False
+            tf.vertical_anchor=MSO_ANCHOR.MIDDLE
+            tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0
+            for j,txt in enumerate(lines):
+                p=tf.add_paragraph() if j else tf.paragraphs[0]
+                p.space_after=p.space_before=Pt(0)
+                p.line_spacing=Pt(size*1.24)
+                p.alignment=PP_ALIGN.LEFT if alignment==['left'] else PP_ALIGN.CENTER
+                run=p.add_run()
+                run.text=txt
+                fo=run.font
+                fo.name=lay.FONT[2]
+                fo.size=Pt(size)
+                fo.bold=bool(b)
+                fo.color.rgb=rgb(c)
+                rpr=run._r.get_or_add_rPr()
+                rpr.set('lang','zh-CN')
+                ea=parse_xml(f'<a:ea {nsdecls("a")}/>')
+                ea.set('typeface',fo.name)
+                rpr.append(ea)
+        if set(labels)-used or set(images)-slots:
+            raise ValueError('Unused text or images '+str((set(labels)-used)|(set(images)-slots)))
+    prs.save(dest)
