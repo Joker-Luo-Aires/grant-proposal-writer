@@ -23,6 +23,7 @@
 | [13 平台、通道与条件图](../assets/engineering/13-platform.png) | 工作条件 | 左侧留给实景和记录，右侧说明同步采集原理、量程、使用范围与落实情况。 | [13-platform](../assets/engineering/13-platform.json) |
 | [14 机理与数据双支路建模图](../assets/engineering/14-fusion.png) | 分项方案与模型设计 | 由控制体热平衡和时序特征回归分别得到基准与残差，在预留事件上检验残差项的贡献。 | [14-fusion](../assets/engineering/14-fusion.json) |
 | [15 工程分区技术路线图](../assets/engineering/15-route.png) | 工程研究方案与分项技术路线 | 用对象示意、计算和判据表现各区内的操作，跨区标明交接量，反馈指回可调整的步骤。 | [15-route](../assets/engineering/15-route.json) |
+| [16 技术路线与文献插图](../assets/engineering/16-literature.png) | 研究方案与科研插图 | 在图样 15 的原生方法图上，补入热源、参考温度场和两种测点布置，四幅论文子图可分别替换。 | [16-literature](../assets/engineering/16-literature.json) |
 
 技术路线按[构图、颜色和箭头](engineering-route.md)重新规划。旧样图示范研究关系，底色、字体和连线不作为新路线图的默认样式。
 
@@ -39,11 +40,11 @@
 
 ## 可编辑 PowerPoint 模板
 
-按用途列出，15 为单独提供的分区详图。PowerPoint 中展开“选择窗格”查找同名分组，选中组后再次点击可编辑内部文字、路径或箭头。示例使用虚构的研究设计。证据版式应换入本项目真实素材。
+按用途列出，15、16 是分开提供的初稿与文献配图版。PowerPoint 中展开“选择窗格”查找同名分组，选中组后再次点击可编辑内部文字、路径或箭头。示例使用虚构的研究设计。证据版式应换入本项目真实素材。
 
 - 问题与原理　[10-phenomenon](../assets/engineering/10-phenomenon.pptx)　[03-compare](../assets/engineering/03-compare.pptx)　[11-model](../assets/engineering/11-model.pptx)
 - 研究内容　[01-logic](../assets/engineering/01-logic.pptx)
-- 总体方案　[15-route](../assets/engineering/15-route.pptx)　[02-plan](../assets/engineering/02-plan.pptx)
+- 总体方案　[16-literature](../assets/engineering/16-literature.pptx) · [文献来源与使用边界](illustration-sourcing.md) · [15-route](../assets/engineering/15-route.pptx)　[02-plan](../assets/engineering/02-plan.pptx)
 - 分项方法　[04-principle](../assets/engineering/04-principle.pptx)　[12-window](../assets/engineering/12-window.pptx)　[14-fusion](../assets/engineering/14-fusion.pptx)　[05-contrast](../assets/engineering/05-contrast.pptx)　[07-knowledge](../assets/engineering/07-knowledge.pptx)
 - 前期成果与条件　[06-evidence](../assets/engineering/06-evidence.pptx)　[13-platform](../assets/engineering/13-platform.pptx)
 - 按需补充　[08-innovation](../assets/engineering/08-innovation.pptx)　[09-schedule](../assets/engineering/09-schedule.pptx)

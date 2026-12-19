@@ -33,7 +33,7 @@
   const groups = {examples,style,guide:forms};
   const usage = [
     '用 $grant-proposal-writer 根据附件撰写研究内容。先广泛检索经典和最新论文，明确哪些问题还需验证，再根据任务间的联系和篇幅选择写法。',
-    '用 $grant-proposal-writer 为这段研究方案绘制技术路线图。先分析研究依赖，按模块检索科研插图。制作可编辑 PPT，重开后用 PowerPoint 导出高清 PNG，插入 Word 副本，沿用原题注并核对图片来源。'
+    '用 $grant-proposal-writer 为这段研究方案绘制技术路线图。先完成原生可编辑 PPT 初稿，再按模块检索论文并实际嵌入匹配且有权复用的科研插图，重开后用 PowerPoint 导出高清 PNG，插入 Word 副本，沿用原题注并核对图片来源。'
   ];
   const pad = n => String(n).padStart(2,'0');
   const styleLink = title => 'style/'+(style.findIndex(s=>s.title===title)+1);
@@ -93,7 +93,9 @@
     return '<section class="paper drawing" id="fig-'+n+'"><div class="paper-title"><h3>'+tag('Network','orange')+
       esc(d.title)+'</h3>'+copyBtn(d.text,'复制绘图提示词')+'</div>'+
       '<div class="figure-body">'+thumb(n)+reading('',esc(d.text))+'</div>'+
-      '<div class="filebtns">'+download(n,'pptx','下载可编辑 PPT','tint')+download(n,'png','PNG')+download(n,'json','JSON')+'</div></section>';
+      '<div class="filebtns">'+download(n,'pptx','下载可编辑 PPT','tint')+download(n,'png','PNG')+download(n,'json','JSON')+'</div>'+
+      (d.fig==='16-literature'?'<p class="hint">布局 JSON 需与安装包中同目录的 yuan-2025 素材一同使用。PPT 已内嵌四幅论文子图。</p>'+
+      navLink(styleLink('实例：热源位置、温度分布和测点布置'),'查看论文出处、图号和许可'):'')+'</section>';
   }
   function exampleHTML(n){
     const body=examples[n-1].html.replace(/<!--FIG:(\d)-->/g,(_,id)=>thumb(sampleFigs[+id-1],'inline-fig'));
@@ -148,7 +150,7 @@
     const chosen=Object.hasOwn(categories,part)?part:null;
     const filter=tab('all','常用配图',!chosen&&!selected)+Object.entries(categories).map(([id,label])=>tab(id,label,chosen===id)).join('');
     const ids=chosen ? figs.map((f,k)=>f.category===categories[chosen]?k+1:0).filter(Boolean) :
-      selected?.drawings.length ? selected.drawings.map(numberFor) : [15,14,4,12,2,1,10,3,11,5,7,6,13];
+      selected?.drawings.length ? selected.drawings.map(numberFor) : [16,15,14,4,12,2,1,10,3,11,5,7,6,13];
     const blurb=part==='optional'?'创新对照和进度图仅在需要时选用。若正文或已有图已说明关系，可以省去。':
       '先确定这幅图要解释的问题。点击预览可放大细看，章节链接可查看绘图提示词。';
     main.innerHTML='<section class="gallery-intro"><div><h1>'+(chosen?categories[chosen]:selected?esc(selected.title):'申请书配图')+'</h1><p>'+blurb+'</p>'+

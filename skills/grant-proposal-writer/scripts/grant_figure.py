@@ -208,6 +208,8 @@ def run(a):
     if not 25<=a.mm<=220 or not 1200<=a.pixels<=6000:raise ValueError('Check mm or pixels')
     source=Path(src)
     existing=source.suffix.lower()=='.pptx'
+    if a.draft_only and (existing or word or a.sources or a.proofs or a.caption or a.keep_captions):
+        raise ValueError('--draft-only 仅用于章节或布局 JSON，不插图、不处理 Word')
     if existing:
         deck=source.resolve()
         counts=check_deck(deck)
@@ -237,15 +239,28 @@ def run(a):
     pngs=[path(f'-{i+1:02d}.png') for i in range(total)]
     doc=path('.docx')
     log=path('.json')
-    for file in pngs+[doc,log]+([] if existing else [deck]):
+    for file in ([deck] if a.draft_only else pngs+[doc,log]+([] if existing else [deck])):
         if file.exists():raise FileExistsError('Output exists. Use a new prefix: '+str(file))
     stem.parent.mkdir(parents=True,exist_ok=True)
     if not existing:
         from engineering_figure import make_ppt
-        make_ppt(files,deck,a.font,a.bold)
+        make_ppt(files,deck,a.font,a.bold,draft=a.draft_only)
         counts=check_deck(deck)
     audit=inspect_slides(deck)
-    credits=json.loads(a.sources.read_text(encoding='utf-8-sig')) if a.sources else []
+    if a.draft_only:
+        print('初稿已保存，图位待核实、选图和复查。',deck)
+        return
+    credits=[]
+    if a.sources:
+        supplied=json.loads(a.sources.read_text(encoding='utf-8-sig'))
+        credits=supplied.get('sources') if isinstance(supplied,dict) else supplied
+    elif not existing:
+        for number, spec in enumerate(files, 1):
+            layout=json.loads(spec.read_text(encoding='utf-8-sig'))
+            credits.extend(dict(item,slide=number) for item in layout.get('credits',[]))
+    elif deck.parent == (ROOT / 'assets/engineering').resolve() and deck.with_suffix('.json').is_file():
+        layout=json.loads(deck.with_suffix('.json').read_text(encoding='utf-8-sig'))
+        credits=[dict(item,slide=1) for item in layout.get('credits',[])]
     validate_sources(audit,credits)
     for i,page in enumerate(audit,1):
         if not any(row['slide']==i and row['object']=='@native' for row in credits):
@@ -287,6 +302,7 @@ if __name__=='__main__':
     ap.add_argument('--word',type=Path,help='含 [[图1]] 等独立占位段落的副本，或此前生成的 Word')
     ap.add_argument('--caption',action='append',help='含图号的完整题注，按每页顺序重复传入')
     ap.add_argument('--keep-captions',action='store_true',help='沿用已有题注')
+    ap.add_argument('--draft-only',action='store_true',help='只生成原生 PPTX 初稿，图片位留给检索筛选后的科研插图')
     ap.add_argument('--sources',type=Path,help='图片来源 JSON 数组，按页码和 PPT 图片对象名对应')
     ap.add_argument('--proofs',type=Path,help='生成缩略、栏宽、灰度、低饱和预览的工作目录')
     ap.add_argument('--mm',type=float,default=150)

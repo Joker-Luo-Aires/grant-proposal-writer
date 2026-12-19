@@ -48,7 +48,7 @@ def simple(doc):
         d['layout'].append(obj)
     return d
 
-def make_ppt(specs,dest,regular=None,bold=None):
+def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
     base_font=lay.FONT=lay.choose_font(regular,bold)
     lay.font.cache_clear()
     data=[]
@@ -87,7 +87,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 raise ValueError(f'Point outside canvas: {key} ({x}, {y})')
             return Pt(mx+x*sx),Pt(my+y*sy)
         labels=d['text']
-        images=d.get('images',{})
+        images={} if draft else d.get('images',{})
         seen=set()
         used=set()
         slots=set()

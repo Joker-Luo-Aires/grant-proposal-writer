@@ -16,7 +16,7 @@
 | 研究基础与条件 | [研究基础](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/basis) · [可行性分析与风险应对](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/feasibility) · [工作条件](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/conditions) · [在研与结题项目](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/projects) |
 | 补充说明 | [经费预算说明](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/budget) · [其他需要说明的情况](https://joker-luo-aires.github.io/grant-proposal-writer/#chapter/notes) |
 
-[20 个章节入口](skills/grant-proposal-writer/SKILL.md)共含 20 条写作提示词、45 种可选写法和 18 条绘图提示词。新增[工程分区技术路线](skills/grant-proposal-writer/references/engineering-route.md)和[单页可编辑模板](skills/grant-proposal-writer/assets/engineering/15-route.pptx)。另有 [12 页可编辑 PPT 图集](downloads/proposal-figures.pptx)、[2 张按需补充图](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/optional)、[各页预览](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all) 和 [跨章节通用提示词](https://joker-luo-aires.github.io/grant-proposal-writer/#guide/5)。按 `/` 可搜索章节和常用名称。搜索与复制在浏览器内完成，无需上传材料。
+[20 个章节入口](skills/grant-proposal-writer/SKILL.md)共含 20 条写作提示词、45 种可选写法和 19 条绘图提示词。新增[工程分区技术路线](skills/grant-proposal-writer/references/engineering-route.md)和[单页可编辑模板](skills/grant-proposal-writer/assets/engineering/15-route.pptx)。另有 [12 页可编辑 PPT 图集](downloads/proposal-figures.pptx)、[2 张按需补充图](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/optional)、[各页预览](https://joker-luo-aires.github.io/grant-proposal-writer/#figs/all) 和 [跨章节通用提示词](https://joker-luo-aires.github.io/grant-proposal-writer/#guide/5)。按 `/` 可搜索章节和常用名称。搜索与复制在浏览器内完成，无需上传材料。
 
 撰写研究内容、研究方案和综述前先[广泛检索经典与新近论文](skills/grant-proposal-writer/references/literature.md)。根据证据和篇幅[选择段落顺序与层次](skills/grant-proposal-writer/references/composition.md)。章节页可复制默认提示词，也可附加所选写法的建议。示范正文不会混入提示词。按[五种配图用途](skills/grant-proposal-writer/references/figure-roles.md)选择版式，原创示例使用虚构课题，结果及设备照片图位需换成真实证据。
 
@@ -32,7 +32,7 @@
 ```
 
 ```text
-用 $grant-proposal-writer 为研究方案绘制技术路线图。保留可编辑 PPT，导出 PNG 后插入 Word 副本，沿用已有图号与题注。
+用 $grant-proposal-writer 为研究方案绘制技术路线图。先做可编辑 PPT 初稿，按模块检索并嵌入许可明确、与本项目匹配的真实科研插图，附来源清单，导出 PNG 后插入 Word 副本，沿用已有图号与题注。
 ```
 
 [图文示范](https://joker-luo-aires.github.io/grant-proposal-writer/#examples/1) 使用虚构课题。使用时请替换研究对象、证据和已确认的条件，核对当次申报要求。不要将示例当作已有成果。
@@ -52,19 +52,22 @@ python skills/grant-proposal-writer/scripts/grant_figure.py 研究内容 --appro
 
 ## 本地绘图
 
-技术路线图先[从研究问题拆分模块与依赖](skills/grant-proposal-writer/references/engineering-route.md)，确定重点和构图。需要科研插图时，即使方案已定，也按模块[检索论文图、筛选候选和记录许可](skills/grant-proposal-writer/references/illustration-sourcing.md)。图样 15 将跨阶段传递与反馈分开表示，支持按阶段和模块编辑。
+技术路线图先[从研究问题拆分模块与依赖](skills/grant-proposal-writer/references/engineering-route.md)，确定重点和构图。需要科研插图时，即使方案已定，也按模块[检索论文图、筛选候选和记录许可](skills/grant-proposal-writer/references/illustration-sourcing.md)。同一案例先保存[原生初稿 15](skills/grant-proposal-writer/assets/engineering/15-route.pptx)，再把核验过的真实插图放到对应模块，见[文献配图版 16](skills/grant-proposal-writer/assets/engineering/16-literature.pptx) 和[实际导出预览](skills/grant-proposal-writer/assets/engineering/16-literature.png)。新项目按自身材料重新选图。
+
+图样 16 含 [Yuan 等，Sensors 2025, 25, 4984](https://doi.org/10.3390/s25164984) 的图 1、图 3(a)、图 3(d) 及图 4 的参考场子图。© 2025 原作者，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 复用。等比嵌入，图外加中文说明。四幅图仅作原文参照，距离加权和布置调整为虚构案例。
 
 所有项目插图先制作为原生可编辑 PPTX，由 PowerPoint 逐页导出高清 PNG，再将同一批 PNG 嵌入 Word 副本。[成图复查](skills/grant-proposal-writer/references/figure-review.md)覆盖缩略、灰度、实际栏宽及来源一致性。禁止直接用 AI 生成插图。这里只做图文撰写辅助。绘图脚本依赖 Windows 桌面版 PowerPoint、PowerShell 和 Python 3.10 以上版本。仅浏览模板库不需要这些软件。
 
 ```powershell
 python -m pip install python-pptx python-docx Pillow
 python skills/grant-proposal-writer/scripts/grant_figure.py 年度研究计划 local/schedule
-python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --figure 15-route local/route --proofs local/proofs
+python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --figure 16-literature local/draft --draft-only
+python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --figure 16-literature local/route --proofs local/proofs
 python skills/grant-proposal-writer/scripts/figure_audit.py local/route.json
 python skills/grant-proposal-writer/scripts/grant_figure.py 三类示例 local/demo
 ```
 
-含外部图片时用 `--sources` 按页码和图片对象名提供来源。文件校验通过后仍需查看实际导出与 Word 页面。编辑后重新导出、替换原稿中的图片及保留题注的方法见 [绘图与插图流程](skills/grant-proposal-writer/references/figures.md)。移动图形时请复核各段连线的端点。
+图样 16 随包提供逐图来源。自定义外部图片可用 `--sources` 按页码和图片对象名提供来源。文件校验通过后仍需查看实际导出与 Word 页面。编辑后重新导出、替换原稿中的图片及保留题注的方法见 [绘图与插图流程](skills/grant-proposal-writer/references/figures.md)。移动图形时请复核各段连线的端点。
 
 ## 维护网页
 

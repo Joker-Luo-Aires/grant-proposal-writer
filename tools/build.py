@@ -52,7 +52,7 @@ def article(title, body):
 def figures():
     # Template numbers are stable for links. The order in the deck follows the narrative.
     order = [10, 3, 11, 1, 2, 4, 12, 14, 5, 7, 6, 13]
-    groups = {'问题与原理': [10, 3, 11], '研究内容': [1], '总体方案': [2, 15],
+    groups = {'问题与原理': [10, 3, 11], '研究内容': [1], '总体方案': [2, 15, 16],
               '分项方法': [4, 12, 14, 5, 7], '前期成果与条件': [6, 13], '按需补充': [8, 9]}
     out = []
     rows = [r for r in source('diagram-library').splitlines() if re.match(r'^\| \[\d+ ', r)]
@@ -146,7 +146,7 @@ def offline(dest):
     # The same app and original PowerPoint previews also work without a web server.
     text = (ROOT / 'index.html').read_text(encoding='utf-8')
     text = re.sub(r'(site/[a-z]+\.(?:css|js))\?writing"', r'\1"', text)
-    files = {f.relative_to(ROOT).as_posix(): embedded(f) for f in [ARCHIVE, DECK, *ASSETS.glob('*')] if f.is_file()}
+    files = {f.relative_to(ROOT).as_posix(): embedded(f) for f in [ARCHIVE, DECK, *ASSETS.rglob('*')] if f.is_file()}
     css = (SITE / 'main.css').read_text(encoding='utf-8')
     text = text.replace('<link rel="stylesheet" href="site/main.css">', '<style>' + css + '</style>')
     for name in ('mark.svg', 'desk.svg'):

@@ -1,4 +1,5 @@
 """Check the template index, relative links, ZIP contents and editable sample slides."""
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -16,8 +17,23 @@ def require(flag, reason):
 def check_ppt(path):
     with zipfile.ZipFile(path) as z:
         require(z.testzip() is None, path)
-        require(not any(s.startswith(('ppt/embeddings/', 'ppt/media/', 'ppt/notesSlides/', 'ppt/comments/'))
+        require(not any(s.startswith(('ppt/embeddings/', 'ppt/notesSlides/', 'ppt/comments/'))
                         for s in z.namelist()), f'Review embedded materials: {path.name}')
+        media = {n for n in z.namelist() if n.startswith('ppt/media/')}
+        if path.stem == '16-literature':
+            spec = json.loads(path.with_suffix('.json').read_text(encoding='utf8'))
+            credits = {row['object']: row for row in spec['credits'] if row['object'] != '@native'}
+            require(len(media) == len(credits) == len(spec['images']) == 4, 'Expected four credited panels')
+            expected = set()
+            for key, name in spec['images'].items():
+                src = (ASSETS / name).resolve()
+                require(src.is_relative_to((ASSETS / 'yuan-2025').resolve()), name)
+                digest = hashlib.sha256(src.read_bytes()).hexdigest()
+                require(credits[key]['sha256'] == digest and 'CC BY 4.0' in credits[key]['rights'], name)
+                expected.add(digest)
+            require({hashlib.sha256(z.read(n)).hexdigest() for n in media} == expected, 'Panel mismatch')
+        else:
+            require(not media, f'Unexpected image in {path.name}')
         props = ET.fromstring(z.read('docProps/core.xml'))
         require(not any(el.text for el in props if el.tag.endswith(('}lastModifiedBy', '}creator'))), path)
         doc = ET.fromstring(z.read('ppt/slides/slide1.xml'))

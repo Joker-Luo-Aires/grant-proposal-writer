@@ -38,6 +38,17 @@ class FigureTests(unittest.TestCase):
         for arrow in page['arrows']:
             self.assertAlmostEqual(arrow['head_fraction'], .4, places=3)
 
+    def test_paper_panels(self):
+        deck = ASSETS / '16-literature.pptx'
+        spec = json.loads(deck.with_suffix('.json').read_text(encoding='utf8'))
+        pages = inspect_slides(deck)
+        self.assertEqual(len(pages[0]['pictures']), 4)
+        self.assertTrue(all(len(p['groups']) >= 2 for p in pages[0]['pictures']))
+        self.assertFalse(pages[0]['warnings'])
+        validate_sources(pages, [dict(row, slide=1) for row in spec['credits']])
+        with self.assertRaises(ValueError):
+            validate_sources(pages, [])
+
     def test_degenerate_arrow(self):
         prs = Presentation()
         slide = prs.slides.add_slide(prs.slide_layouts[6])
