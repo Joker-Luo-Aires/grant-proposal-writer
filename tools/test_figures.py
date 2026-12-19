@@ -16,6 +16,7 @@ SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'grant-proposal-writer'
 sys.path.insert(0, str(SKILL / 'scripts'))
 from figure_audit import inspect_slides, sha, validate_sources, verify, word_pictures
 from grant_figure import embed
+from engineering_figure import make_ppt
 
 ASSETS = SKILL / 'assets' / 'engineering'
 
@@ -48,6 +49,67 @@ class FigureTests(unittest.TestCase):
         validate_sources(pages, [dict(row, slide=1) for row in spec['credits']])
         with self.assertRaises(ValueError):
             validate_sources(pages, [])
+
+    def test_route_relations_and_images(self):
+        for name in ['15-route', '16-literature']:
+            spec = ASSETS / (name + '.json')
+            rendered = self.root / (name + '.pptx')
+            make_ppt([spec], rendered)
+            current, = inspect_slides(rendered)
+            packaged, = inspect_slides(spec.with_suffix('.pptx'))
+            self.assertEqual(current['relations'], packaged['relations'])
+            self.assertEqual(len(current['relations']), 9)
+            self.assertFalse(current['warnings'])
+        # Check attribution survives without using slide text as a bibliography.
+        def leaves(shapes):
+            for sh in shapes:
+                if hasattr(sh,'shapes'):
+                    yield from leaves(sh.shapes)
+                else:
+                    yield sh
+        prs = Presentation(rendered)
+        parts = list(leaves(prs.slides[0].shapes))
+        descriptions = [sh._element.nvPicPr.cNvPr.get('descr') for sh in parts if hasattr(sh,'image')]
+        self.assertEqual(len(descriptions),4)
+        self.assertTrue(all('10.3390/s25164984' in d and 'CC BY 4.0' in d for d in descriptions))
+        self.assertEqual(sum('阶段一' in pic['groups'][0] for pic in current['pictures']),2)
+        first = current['relations'][0]
+        next(sh for sh in parts if sh.name == first['label']).text = ''
+        prs.slides[0].shapes.add_textbox(0,Pt(890),Pt(400),Pt(25)).text = 'doi.org/10.1234/example'
+        prs.save(rendered)
+        broken, = inspect_slides(rendered)
+        self.assertEqual(len(broken['relations']), 8)
+        self.assertTrue(any(first['arrow'] in w for w in broken['warnings']))
+        self.assertTrue(any('引用' in w for w in broken['warnings']))
+
+    def test_draft_and_missing_relationship(self):
+        source = ASSETS / '16-literature.json'
+        path = self.root / 'draft.pptx'
+        make_ppt([source], path, draft=True)
+        draft, = inspect_slides(path)
+        self.assertEqual(len(draft['pictures']), 0)
+        self.assertEqual(sum('图位' in w for w in draft['warnings']),4)
+        spec = json.loads(source.read_text(encoding='utf8'))
+        spec['relations']['l138'] = 'missing'
+        file = self.root / 'missing.json'
+        file.write_text(json.dumps(spec),encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'l138'):
+            make_ppt([file],path,draft=True)
+
+    def test_simple_branch_labels(self):
+        src = SKILL / 'assets/route.json'
+        deck = self.root / 'branches.pptx'
+        make_ppt([src],deck)
+        page, = inspect_slides(deck)
+        self.assertEqual(len(page['arrows']),len(page['relations']))
+        self.assertFalse(page['warnings'])
+        spec = json.loads(src.read_text(encoding='utf8'))
+        self.assertEqual([v['text'] for v in page['relations'][:2]],spec['rows'][1]['relation'])
+        spec['rows'][1]['relation'] = ['only one label']
+        file = self.root / 'branches.json'
+        file.write_text(json.dumps(spec),encoding='utf8')
+        with self.assertRaises(ValueError):
+            make_ppt([file],deck)
 
     def test_degenerate_arrow(self):
         prs = Presentation()

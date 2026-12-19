@@ -98,6 +98,7 @@ class Scene:
         self.items = []
         self.groups = {0: "标题"} if title else {}
         self.boxes = {}
+        self.relations = {}
         self.top = PAD
         if title:
             self.text(PAD, 46, W-2*PAD, title, 34, INK, True, align="left")
@@ -116,11 +117,16 @@ class Scene:
             raise ValueError(f"Text too wide, shorten or split: {label!r}")
         self.items.append(("text", (x, cy, width, label, size, color, bold, parent, align)))
 
-    def arrow(self, a, b, dashed):
+    def arrow(self, a, b, dashed, relation=None):
         ax, ay, aw, ah = self.boxes[a]
         bx, by, bw, _ = self.boxes[b]
         x = ax + aw/2 if aw <= bw else bx + bw/2
         self.items.append(("edge", (x, ay+ah, by, a, b, (x-ax)/aw, (x-bx)/bw, dashed)))
+        if relation is not None:
+            self.relations[len(self.items)-1] = len(self.items)
+            # One short, editable phrase beside each vertical branch.
+            self.text(x+24, (ay+ah+by)/2, min(260, min(aw,bw)/2-26),
+                      relation, 19, BODY, True, align="left")
 
 
 def prepare(item, width):
@@ -144,8 +150,8 @@ def diagram(doc):
     if not isinstance(rows, list) or not rows:
         raise ValueError("Expected nonempty rows")
     for i, row in enumerate(rows):
-        if not isinstance(row, dict) or set(row)-{"label", "items", "tone", "link"}:
-            raise ValueError("Rows accept label, items, tone, link")
+        if not isinstance(row, dict) or set(row)-{"label", "items", "tone", "link", "relation"}:
+            raise ValueError("Rows accept label, items, tone, link, relation")
         nodes = row["items"]
         n = len(nodes)
         if not isinstance(nodes, list) or not 1 <= n <= 3:
@@ -154,6 +160,8 @@ def diagram(doc):
         link = row.get("link", "none")
         if link not in ("solid", "dashed", "none") or (i == 0 and link != "none"):
             raise ValueError("Use solid, dashed or none for incoming links, none for first row")
+        if link == "none" and "relation" in row:
+            raise ValueError("A relation requires an incoming arrow")
         if i:
             y += 56 if link != "none" else 22
         label = lines_for(row["label"], 150, 25, True, 3)
@@ -182,8 +190,16 @@ def diagram(doc):
             m = len(prev)
             if m != n and min(m,n) > 1:
                 raise ValueError("Ambiguous many-to-many link: specify an actual merge step or leave unconnected.")
-            for j in range(max(m,n)):
-                scene.arrow(prev[j % m], curr[j % n], link == "dashed")
+            count = max(m,n)
+            phrases = row.get("relation")
+            if not isinstance(phrases, list):
+                phrases = [phrases]*count
+            if len(phrases) != count:
+                raise ValueError("Supply one relation per incoming arrow")
+            for j, phrase in enumerate(phrases):
+                if "relation" in row:
+                    phrase = clean(phrase)
+                scene.arrow(prev[j % m], curr[j % n], link == "dashed", phrase)
         prev = curr
         y += h
     scene.height = y + PAD

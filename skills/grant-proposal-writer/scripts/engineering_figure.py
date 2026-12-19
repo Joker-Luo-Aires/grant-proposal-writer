@@ -11,6 +11,7 @@ from pptx.dml.color import RGBColor
 from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 import layout as lay
+from figure_audit import RELATION, IMAGE_SLOT
 
 def rgb(c):
     return RGBColor.from_string(c.lstrip('#').upper())
@@ -46,7 +47,33 @@ def simple(doc):
             obj=['line',k,[[x,y],[x,y2]],'8795A5' if dash else '00ACE0',3 if dash else 19,1,dash,12]
         d['names'][obj[1]]=f'{label} · {n}'
         d['layout'].append(obj)
+        if n in s.relations:
+            d.setdefault('relations', {})[k] = 'part'+str(s.relations[n])
     return d
+
+
+def relation_names(d):
+    """Map tagged cross-module arrows to the actual editable labels."""
+    rows = {row[1]: row for row in d['layout']}
+    names = d.get('names', {})
+    result = {}
+    relations = d.get('relations', {})
+    if not isinstance(relations,dict):
+        raise ValueError('relations 需要箭头键到文字键的映射')
+    for key, label in relations.items():
+        if not isinstance(label,str):
+            raise ValueError('关系标签必须是文字键 '+key)
+        edge, target = rows.get(key), rows.get(label)
+        if not edge or edge[0] != 'line' or not edge[5]:
+            raise ValueError('关系来源必须是箭头 '+key)
+        if not target or target[0] != 'text' or not d['text'].get(label, '').strip():
+            raise ValueError('箭头缺少关系文字 '+key)
+        name = names.get(label, label)
+        if name in result.values():
+            raise ValueError('每条模块间箭头须有独立标签 '+key)
+        result[key] = name
+    return result
+
 
 def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
     base_font=lay.FONT=lay.choose_font(regular,bold)
@@ -87,6 +114,13 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                 raise ValueError(f'Point outside canvas: {key} ({x}, {y})')
             return Pt(mx+x*sx),Pt(my+y*sy)
         labels=d['text']
+        relations=relation_names(d)
+        credits={item['object']:item for item in d.get('credits',[])}
+
+        def tag_arrow(shape,key):
+            if key in relations:
+                shape._element.xpath('./*/p:cNvPr')[0].set('descr',RELATION+relations[key])
+
         images={} if draft else d.get('images',{})
         seen=set()
         used=set()
@@ -150,6 +184,7 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                     sh.line.fill.background()
                     sh.shadow.inherit=False
                     sh.name=name
+                    tag_arrow(sh,key)
                     continue
                 for j,(start,end) in enumerate(zip(coord,coord[1:])):
                     if start==end:raise ValueError('Zero length line '+key)
@@ -158,6 +193,7 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                     line_style(ln,c,sw*scale,dash)
                     ln.shadow.inherit=False
                     if arr and j==len(coord)-2:
+                        tag_arrow(ln,key)
                         t='lg' if tip>4*sw else 'med'
                         ln.line._get_or_add_ln().append(parse_xml(f'<a:tailEnd {nsdecls("a")} type="triangle" w="med" len="{t}"/>'))
                 continue
@@ -178,6 +214,10 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                     ww,hh=iw*factor,ih*factor
                     sh=slide.shapes.add_picture(str(src),Pt(mx+(x+r/2)*sx-ww/2),Pt(my+(y+t/2)*sy-hh/2),Pt(ww),Pt(hh))
                     sh.name=name
+                    if name in credits:
+                        source=credits[name]
+                        description=' '.join(source.get(k,'') for k in ('origin','rights','edits'))
+                        sh._element.nvPicPr.cNvPr.set('descr',description)
                     used.add(key)
                     continue
                 kind='box'
@@ -192,6 +232,8 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                 sh=slide.shapes.add_shape(shape,*rect)
                 if kind=='round':sh.adjustments[0]=.06
             sh.name=name
+            if key in slots:
+                sh._element.nvSpPr.cNvPr.set('descr',IMAGE_SLOT+name)
             sh.shadow.inherit=False
             if fill=='none':
                 sh.fill.background()

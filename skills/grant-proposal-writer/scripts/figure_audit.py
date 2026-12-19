@@ -2,7 +2,12 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
+
+RELATION = '关系文字对象：'
+IMAGE_SLOT = '预留科研图位：'
+BIBLIOGRAPHY = re.compile(r'doi\.org/|\bdoi\s*[:：]?\s*10\.|creativecommons\.org/|\bCC BY\b|©\s*\d{4}',re.I)
 
 
 def sha(path):
@@ -19,6 +24,16 @@ def inspect_slides(deck):
 
     def visit(shapes, groups=()):
         for shape in shapes:
+            meta = shape._element.xpath('./*/p:cNvPr')
+            description = meta[0].get('descr','') if meta else ''
+            if description.startswith(RELATION):
+                tagged.append((shape.name,description[len(RELATION):]))
+            if description.startswith(IMAGE_SLOT) and shape.shape_type != T.PICTURE:
+                page['warnings'].append('未替换的科研图位 '+shape.name)
+            if shape.has_text_frame and shape.text.strip():
+                labels.setdefault(shape.name,[]).append(shape.text.strip())
+                if BIBLIOGRAPHY.search(shape.text):
+                    page['warnings'].append('疑似图内引用，请检查图底并将出处移入清单 '+shape.name)
             if shape.shape_type == T.GROUP:
                 page['groups'].append(shape.name)
                 visit(shape.shapes, groups + (shape.name,))
@@ -32,6 +47,8 @@ def inspect_slides(deck):
                     page['warnings'].append(f'{shape.name} 与 {seen[digest]} 共用图片，核对阶段与用途')
                 seen[digest] = f'第 {i} 页 {shape.name}'
             elif shape.shape_type == T.AUTO_SHAPE and shape.auto_shape_type in horizontal + vertical:
+                if not description.startswith(RELATION):
+                    page['warnings'].append('主箭头未关联关系文字，请在图面复核 '+shape.name)
                 w, h = shape.width, shape.height
                 length, breadth = (w, h) if shape.auto_shape_type in horizontal else (h, w)
                 if min(w, h) <= 0:
@@ -50,7 +67,15 @@ def inspect_slides(deck):
 
     for i, slide in enumerate(Presentation(deck).slides, 1):
         page = dict(pictures=[], groups=[], arrows=[], warnings=[])
+        tagged, labels = [], {}
         visit(slide.shapes)
+        page['relations'] = []
+        for arrow,key in tagged:
+            phrases = labels.get(key,[])
+            if len(phrases) != 1:
+                page['warnings'].append('箭头的关系文字缺失或重名 '+arrow+' → '+key)
+            else:
+                page['relations'].append(dict(arrow=arrow,label=key,text=phrases[0]))
         pages.append(page)
     return pages
 
@@ -137,6 +162,9 @@ def verify(log, deck=None, preview=None):
         raise ValueError('请核对每页原生图形的依据')
     pngs = []
     for i, row in enumerate(slides, 1):
+        for warning in pages[i-1]['warnings']:
+            if __name__ == '__main__':
+                print(f'第 {i} 页提示', warning)
         png = log.parent / row['png']
         if row['slide'] != i or sha(png) != row['sha256'] or row['pictures'] != pages[i-1]['pictures']:
             raise ValueError(f'请核对第 {i} 页顺序、PNG 和来源')
