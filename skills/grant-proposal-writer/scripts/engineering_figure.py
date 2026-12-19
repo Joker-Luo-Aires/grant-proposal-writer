@@ -27,24 +27,29 @@ def line_style(shape,c,width,dash=False):
 
 def simple(doc):
     s=lay.schedule(doc) if 'periods' in doc else lay.diagram(doc)
-    d={'layout':[], 'text':{}, 'size':[lay.W,s.height]}
+    d={'layout':[], 'text':{}, 'names':{}, 'size':[lay.W,s.height]}
     for n,(kind,a) in enumerate(s.items):
+        if n in s.groups:
+            d['layout'].append(['group', s.groups[n], []])
         k='part'+str(n)
         if kind=='box':
             key,x,y,w,h,fill,border,_=a
+            label='进度或区域'
             obj=['box',key,[x,y,w,h],fill,border or 'none',1.7,24,0,lay.INK,0]
         elif kind=='text':
             x,cy,w,t,sz,c,bold,_,align=a
-            d['text'][k]=t
+            d['text'][k]=label=t
             obj=['text',k,[x,cy-sz*.68,w,sz*1.36],'none','none',1,sz,bold,c,0,align]
         else:
             x,y,y2,*_,dash=a
-            obj=['line',k,[[x,y],[x,y2]],lay.INK,3,1,dash,12]
+            label='辅助约束' if dash else '主流程'
+            obj=['line',k,[[x,y],[x,y2]],'8795A5' if dash else '00ACE0',3 if dash else 19,1,dash,12]
+        d['names'][obj[1]]=f'{label} · {n}'
         d['layout'].append(obj)
     return d
 
 def make_ppt(specs,dest,regular=None,bold=None):
-    lay.FONT=lay.choose_font(regular,bold)
+    base_font=lay.FONT=lay.choose_font(regular,bold)
     lay.font.cache_clear()
     data=[]
     for f in specs:
@@ -64,6 +69,8 @@ def make_ppt(specs,dest,regular=None,bold=None):
     prs.core_properties.author=''
     prs.core_properties.last_modified_by=''
     for f,d in data:
+        lay.FONT=lay.choose_font(d['font'],bold) if not regular and d.get('font') else base_font
+        lay.font.cache_clear()
         slide=prs.slides.add_slide(prs.slide_layouts[6])
         slide._element.cSld.set('name',f.stem)
         slide.background.fill.solid()
@@ -99,6 +106,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 group_name=key
                 group_pos=len(slide.shapes)
                 continue
+            name=d.get('names',{}).get(key,key)
             if kind=='path':
                 # Edit points directly in PowerPoint. No raster or SVG backgrounds.
                 fill,stroke,sw,closed=style
@@ -106,7 +114,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 pen=slide.shapes.build_freeform(*pts[0])
                 pen.add_line_segments(pts[1:],close=bool(closed))
                 sh=pen.convert_to_shape()
-                sh.name=key
+                sh.name=name
                 sh.shadow.inherit=False
                 if fill=='none':
                     sh.fill.background()
@@ -119,26 +127,34 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 c,sw,arr,dash,tip=style
                 if len(coord)<2:
                     raise ValueError('Missing endpoints '+key)
-                if sw>=10 and arr and len(coord)==2 and (coord[0][0]==coord[1][0] or coord[0][1]==coord[1][1]):
+                if sw>=10 and arr and not dash and len(coord)==2 and (coord[0][0]==coord[1][0] or coord[0][1]==coord[1][1]):
                     (a,b),(x,y)=coord
                     point(a,b);point(x,y)
+                    length=abs(b-y)*sy if x==a else abs(x-a)*sx
+                    if length < 1.2*sw*scale:
+                        raise ValueError('请加大主箭头的模块间距 '+name)
+                    breadth=min(1.56*sw*scale,.78*length)
                     if x==a:
-                        geo=(a-sw*.78,min(b,y),sw*1.56,abs(b-y))
+                        geo=(a-breadth/(2*sx),min(b,y),breadth/sx,abs(b-y))
                         form=MSO_SHAPE.DOWN_ARROW if y>b else MSO_SHAPE.UP_ARROW
                     else:
-                        geo=(min(a,x),b-sw*.78,abs(a-x),sw*1.56)
+                        geo=(min(a,x),b-breadth/(2*sy),abs(a-x),breadth/sy)
                         form=MSO_SHAPE.RIGHT_ARROW if x>a else MSO_SHAPE.LEFT_ARROW
                     u,v,r,t=geo
+                    point(u+r,v+t)
                     sh=slide.shapes.add_shape(form,*point(u,v),Pt(r*sx),Pt(t*sy))
+                    # adj2 is in units of the short side, not the arrow's length.
+                    sh.adjustments[0]=.48
+                    sh.adjustments[1]=.40*length/breadth
                     sh.fill.solid();sh.fill.fore_color.rgb=rgb(c)
                     sh.line.fill.background()
                     sh.shadow.inherit=False
-                    sh.name=key
+                    sh.name=name
                     continue
                 for j,(start,end) in enumerate(zip(coord,coord[1:])):
                     if start==end:raise ValueError('Zero length line '+key)
                     ln=slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,*point(*start),*point(*end))
-                    ln.name=f'{key}.{j+1}'
+                    ln.name=f'{name}.{j+1}'
                     line_style(ln,c,sw*scale,dash)
                     ln.shadow.inherit=False
                     if arr and j==len(coord)-2:
@@ -161,7 +177,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                     factor=min(r*sx/iw,t*sy/ih)
                     ww,hh=iw*factor,ih*factor
                     sh=slide.shapes.add_picture(str(src),Pt(mx+(x+r/2)*sx-ww/2),Pt(my+(y+t/2)*sy-hh/2),Pt(ww),Pt(hh))
-                    sh.name=key
+                    sh.name=name
                     used.add(key)
                     continue
                 kind='box'
@@ -175,7 +191,7 @@ def make_ppt(specs,dest,regular=None,bold=None):
                        'diamond':MSO_SHAPE.DIAMOND,'circle':MSO_SHAPE.OVAL}[kind]
                 sh=slide.shapes.add_shape(shape,*rect)
                 if kind=='round':sh.adjustments[0]=.06
-            sh.name=key
+            sh.name=name
             sh.shadow.inherit=False
             if fill=='none':
                 sh.fill.background()
@@ -202,16 +218,22 @@ def make_ppt(specs,dest,regular=None,bold=None):
                 run=p.add_run()
                 run.text=txt
                 fo=run.font
-                fo.name=lay.FONT[2]
+                fo.name=d.get('latin',lay.FONT[2])
                 fo.size=Pt(size)
                 fo.bold=bool(b)
                 fo.color.rgb=rgb(c)
                 rpr=run._r.get_or_add_rPr()
                 rpr.set('lang','zh-CN')
                 ea=parse_xml(f'<a:ea {nsdecls("a")}/>')
-                ea.set('typeface',fo.name)
+                ea.set('typeface',lay.FONT[2])
                 rpr.append(ea)
         finish_group()
+        # Optional second level for moving an entire stage in the selection pane.
+        for title, names in d.get('stages',{}).items():
+            members=[sh for sh in slide.shapes if sh.name in names]
+            if not members or len(members)!=len(names) or set(sh.name for sh in members)!=set(names):
+                raise ValueError('Check stage members '+title)
+            slide.shapes.add_group_shape(members).name=title
         if set(labels)-used or set(images)-slots:
             raise ValueError('Unused text or images '+str((set(labels)-used)|(set(images)-slots)))
     prs.save(dest)

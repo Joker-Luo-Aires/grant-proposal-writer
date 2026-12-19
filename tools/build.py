@@ -86,7 +86,8 @@ def catalog():
         c['templates'] = [dict(article(t['title'], t['text']), direction=t['direction']) for t in c['templates']]
     items['style'] = [article(*t) for t in headings('house-style') + [headings('diagram-library')[1]] +
                       [headings('module-map')[-1]] + headings('writing') + headings('composition') +
-                      headings('literature') + headings('figure-roles') + headings('engineering-route')]
+                      headings('literature') + headings('figure-roles') + headings('engineering-route') +
+                      headings('illustration-sourcing') + headings('figure-review')]
     items['how'] = [article(*t) for t in headings('figures')[1:]]
     return items
 
@@ -114,6 +115,7 @@ def github_view(data):
     body = ['# 基金本子撰写与绘图',
             '选择申请书中的一节，展开阅读写作提示词、可选写法和配图。选择一种写法时，可将建议附在提示词后面。章节顺序按当次提纲处理。',
             f'[查阅文献]({skill_path}/references/literature.md) · [同题改写]({skill_path}/references/composition.md) · [配图选用]({skill_path}/references/figure-roles.md) · [可编辑图集](downloads/proposal-figures.pptx)',
+            f'[构图与连线]({skill_path}/references/engineering-route.md) · [科研插图检索]({skill_path}/references/illustration-sourcing.md) · [导出与来源]({skill_path}/references/figures.md) · [成图复查]({skill_path}/references/figure-review.md)',
             f'[同题图文示范]({skill_path}/references/paired-example.md) · [行文风格]({skill_path}/references/house-style.md) · [跨章节提示词]({skill_path}/references/prompts.md)']
     current = None
     for c in data['chapters']:

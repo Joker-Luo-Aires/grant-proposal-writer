@@ -33,7 +33,7 @@
   const groups = {examples,style,guide:forms};
   const usage = [
     '用 $grant-proposal-writer 根据附件撰写研究内容。先广泛检索经典和最新论文，明确哪些问题还需验证，再根据任务间的联系和篇幅选择写法。',
-    '用 $grant-proposal-writer 为这段研究方案绘制技术路线图。先制作可编辑的 PPT，用 PowerPoint 导出高清 PNG，再插入 Word 副本，沿用原题注。'
+    '用 $grant-proposal-writer 为这段研究方案绘制技术路线图。先分析研究依赖，按模块检索科研插图。制作可编辑 PPT，重开后用 PowerPoint 导出高清 PNG，插入 Word 副本，沿用原题注并核对图片来源。'
   ];
   const pad = n => String(n).padStart(2,'0');
   const styleLink = title => 'style/'+(style.findIndex(s=>s.title===title)+1);
@@ -152,7 +152,7 @@
     const blurb=part==='optional'?'创新对照和进度图仅在需要时选用。若正文或已有图已说明关系，可以省去。':
       '先确定这幅图要解释的问题。点击预览可放大细看，章节链接可查看绘图提示词。';
     main.innerHTML='<section class="gallery-intro"><div><h1>'+(chosen?categories[chosen]:selected?esc(selected.title):'申请书配图')+'</h1><p>'+blurb+'</p>'+
-      navLink(roles,'如何选图')+'</div><a class="btn solid" id="deck" data-file="downloads/proposal-figures.pptx" download="申请书配图模板.pptx">'+
+      navLink(roles,'如何选图')+' · '+navLink(styleLink('落笔前先还原研究关系'),'技术路线构图')+' · '+navLink(styleLink('按模块检索图，而非只查项目题名'),'科研插图检索')+'</div><a class="btn solid" id="deck" data-file="downloads/proposal-figures.pptx" download="申请书配图模板.pptx">'+
       icon('Download',17)+'下载常用图集 · 12 页 PPT</a></section>'+
       '<div class="gallery-top"><nav class="filters" aria-label="按用途筛选配图">'+filter+'</nav></div>'+
       '<div class="gallery">'+ids.map(figureCard).join('')+'</div>';
@@ -162,7 +162,7 @@
     const articles=groups[page], i=articles[+part-1]?+part:1, entry=articles[i-1];
     let nav='<aside class="paper index"><h2>'+icon('List',18)+'目录</h2><nav aria-label="目录">';
     articles.forEach((a,k)=>{
-      if(page==='style'&&(k===7||['先辨清段落承担的任务','哪些任务要先查论文','先看图前一句要解释什么'].includes(a.title)))nav+='<div class="divider"></div>';
+      if(page==='style'&&(k===7||['先辨清段落承担的任务','哪些任务要先查论文','先看图前一句要解释什么','落笔前先还原研究关系','按模块检索图，而非只查项目题名','按证据检查，再看实际导出效果'].includes(a.title)))nav+='<div class="divider"></div>';
       nav+=sideLink(page+'/'+(k+1),a.title,i===k+1);
     });
     let html=entry.html, start='', end='';

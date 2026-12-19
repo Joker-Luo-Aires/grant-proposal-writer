@@ -96,6 +96,7 @@ class Scene:
     """Plan native PowerPoint objects for a simple route or a schedule."""
     def __init__(self, title):
         self.items = []
+        self.groups = {0: "标题"} if title else {}
         self.boxes = {}
         self.top = PAD
         if title:
@@ -160,6 +161,7 @@ def diagram(doc):
         width = (W-PAD-x0-(n-1)*GAP)/n
         blocks = [prepare(item, width) for item in nodes]
         h = max(98, 42 + max(c[2] for c in blocks), 32 + 36*len(label))
+        scene.groups[len(scene.items)] = f"{i+1} · {row['label']}"
         tab = scene.rect(PAD, y, 172, h, color)
         for k, s in enumerate(label):
             scene.text(PAD+8, y+h/2+(k-(len(label)-1)/2)*36, 156, s, 25, WHITE, True, tab)
@@ -198,6 +200,7 @@ def schedule(doc):
     left = 432
     step = (W-PAD-left)/len(periods)
     y = scene.top
+    scene.groups[len(scene.items)] = "1 · 时段"
     head = scene.rect(PAD, y, W-PAD*2, 68, INK)
     scene.text(PAD+22, y+34, left-64, "研究任务", 25, WHITE, True, head, "left")
     for i, name in enumerate(periods):
@@ -211,6 +214,7 @@ def schedule(doc):
             raise ValueError("Invalid task period, use inclusive indices starting from 1")
         name = lines_for(task["name"], left-76, 24, False, 3)
         h = max(82, 30+34*len(name))
+        scene.groups[len(scene.items)] = f"{i+2} · {task['name']}"
         group = scene.rect(PAD, y, W-2*PAD, h, WHITE if i%2 == 0 else "#F2F6F8")
         for k, line in enumerate(name):
             scene.text(PAD+22, y+h/2+(k-(len(name)-1)/2)*34, left-64, line, 24, INK, False, group, "left")

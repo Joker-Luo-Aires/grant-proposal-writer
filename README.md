@@ -52,15 +52,19 @@ python skills/grant-proposal-writer/scripts/grant_figure.py 研究内容 --appro
 
 ## 本地绘图
 
-所有项目插图先制作为原生可编辑 PPTX，由 PowerPoint 逐页导出高清 PNG，再将同一批 PNG 嵌入 Word。禁止直接用 AI 生成插图。这里只做图文撰写辅助。绘图脚本依赖 Windows 桌面版 PowerPoint、PowerShell 和 Python 3.10 以上版本。仅浏览模板库不需要这些软件。
+技术路线图先[从研究问题拆分模块与依赖](skills/grant-proposal-writer/references/engineering-route.md)，确定重点和构图。需要科研插图时，即使方案已定，也按模块[检索论文图、筛选候选和记录许可](skills/grant-proposal-writer/references/illustration-sourcing.md)。图样 15 将跨阶段传递与反馈分开表示，支持按阶段和模块编辑。
+
+所有项目插图先制作为原生可编辑 PPTX，由 PowerPoint 逐页导出高清 PNG，再将同一批 PNG 嵌入 Word 副本。[成图复查](skills/grant-proposal-writer/references/figure-review.md)覆盖缩略、灰度、实际栏宽及来源一致性。禁止直接用 AI 生成插图。这里只做图文撰写辅助。绘图脚本依赖 Windows 桌面版 PowerPoint、PowerShell 和 Python 3.10 以上版本。仅浏览模板库不需要这些软件。
 
 ```powershell
 python -m pip install python-pptx python-docx Pillow
 python skills/grant-proposal-writer/scripts/grant_figure.py 年度研究计划 local/schedule
+python skills/grant-proposal-writer/scripts/grant_figure.py 技术路线 --figure 15-route local/route --proofs local/proofs
+python skills/grant-proposal-writer/scripts/figure_audit.py local/route.json
 python skills/grant-proposal-writer/scripts/grant_figure.py 三类示例 local/demo
 ```
 
-编辑后重新导出、替换原稿中的图片及保留题注的方法见 [绘图与插图流程](skills/grant-proposal-writer/references/figures.md)。移动图形时请复核各段连线的端点。
+含外部图片时用 `--sources` 按页码和图片对象名提供来源。文件校验通过后仍需查看实际导出与 Word 页面。编辑后重新导出、替换原稿中的图片及保留题注的方法见 [绘图与插图流程](skills/grant-proposal-writer/references/figures.md)。移动图形时请复核各段连线的端点。
 
 ## 维护网页
 
@@ -70,6 +74,8 @@ python skills/grant-proposal-writer/scripts/grant_figure.py 三类示例 local/d
 python -m pip install -r tools/requirements.txt
 python tools/build.py --offline offline.html
 python tools/verify.py
+# 已安装上面的绘图依赖时，还可运行离线回归测试
+python tools/test_figures.py
 ```
 
 可选的 `offline.html` 内嵌样图与下载文件，适合单文件离线使用。保留章节文件名中的英文标识，确保已分享的链接继续有效。GitHub Pages 从 `main` 分支根目录提供网页。提交前核对模板内容、文件元数据和压缩包，勿加入真实申请材料或私人资料。

@@ -1,4 +1,4 @@
 interface:
   display_name: "基金本子撰写与绘图"
-  short_description: "先查文献，按材料与章节选择写法，配套可编辑 PPT 并导图插入 Word"
-  default_prompt: "用 $grant-proposal-writer 按我的申报提纲和材料，只修改指定章节，涉及研究内容、技术路线或综述时先广泛检索经典和最新论文，据证据选择写法，保留原有编号与引文。若要求配图，先制作可编辑 PPT，由 PowerPoint 导出 PNG 后插入 Word 副本。"
+  short_description: "从科学问题组织本子与技术路线，按模块检索插图，交付可编辑 PPT 和插图版 Word"
+  default_prompt: "用 $grant-proposal-writer 按我的申报提纲和材料，只修改指定章节，涉及研究内容、技术路线或综述时先广泛检索经典和最新论文，据证据选择写法，保留原有编号与引文。配图时先分析研究依赖，按模块检索科研插图，制作可编辑 PPT，重开后由 PowerPoint 导出 PNG，插入 Word 副本并检查实图和来源。"
