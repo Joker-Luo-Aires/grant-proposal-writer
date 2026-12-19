@@ -22,6 +22,9 @@
 | [12 事件窗口与样本构造图](../assets/engineering/12-window.png) | 分项方案与分组设计 | 放大一次切换事件，对应到工况分层矩阵，检查训练与测试批次是否隔离。 | [12-window](../assets/engineering/12-window.json) |
 | [13 平台、通道与条件图](../assets/engineering/13-platform.png) | 工作条件 | 左侧留给实景和记录，右侧说明同步采集原理、量程、使用范围与落实情况。 | [13-platform](../assets/engineering/13-platform.json) |
 | [14 机理与数据双支路建模图](../assets/engineering/14-fusion.png) | 分项方案与模型设计 | 由控制体热平衡和时序特征回归分别得到基准与残差，在预留事件上检验残差项的贡献。 | [14-fusion](../assets/engineering/14-fusion.json) |
+| [15 工程分区技术路线图](../assets/engineering/15-route.png) | 工程研究方案与分项技术路线 | 用对象示意、计算和判据表现各区内的操作，跨区标明交接量，反馈指回可调整的步骤。 | [15-route](../assets/engineering/15-route.json) |
+
+工程分区图优先参照[专用规则](engineering-route.md)，下列通用配色和字体可按参考图调整。
 
 ## 统一绘图风格
 
@@ -31,7 +34,7 @@
 
 **配色与线条**　白底和深灰字。用浅蓝、薄荷绿、淡紫和浅杏色的窄题带标识区域，细灰虚线围拢同一层计算。深蓝与红色区分观测通道，标签再次说明对象。黑色细箭头表示运算，转入下一区域时用带传递量的连线或短折箭头。反馈旁写触发条件、返回位置和停止条件。颜色不单独代表因果或结论。
 
-**排版。** 图内中文用黑体类无衬线，分区题名加粗，图内题名与图下题注分开。先按单栏实际宽度排，再决定内容密度。总图可占近整栏，窄图放不下先合并同义标签或拆分子图。边界无裁切，线不压字，标签不与箭头争位置。大段文字移回正文。公式中的上下标、物理量和单位沿用正文。导图时按实际内容控制 PPT 留白。
+**排版。** 图内中文用黑体类无衬线，分区题名加粗，图内题名与图下题注分开。先按单栏实际宽度排，再决定内容密度。总图可占近整栏，窄图放不下先合并同义标签或拆分子图。边界无裁切，线不压字，标签不与箭头争位置。大段文字移回正文。研究方案的插图内可使用公式，注意上下标并就近说明符号，物理量和单位与正文一致。导图时按实际内容控制 PPT 留白。
 
 
 ## 可编辑 PowerPoint 模板
@@ -40,7 +43,7 @@
 
 - 问题与原理　[10-phenomenon](../assets/engineering/10-phenomenon.pptx)　[03-compare](../assets/engineering/03-compare.pptx)　[11-model](../assets/engineering/11-model.pptx)
 - 研究内容　[01-logic](../assets/engineering/01-logic.pptx)
-- 总体方案　[02-plan](../assets/engineering/02-plan.pptx)
+- 总体方案　[15-route](../assets/engineering/15-route.pptx)　[02-plan](../assets/engineering/02-plan.pptx)
 - 分项方法　[04-principle](../assets/engineering/04-principle.pptx)　[12-window](../assets/engineering/12-window.pptx)　[14-fusion](../assets/engineering/14-fusion.pptx)　[05-contrast](../assets/engineering/05-contrast.pptx)　[07-knowledge](../assets/engineering/07-knowledge.pptx)
 - 前期成果与条件　[06-evidence](../assets/engineering/06-evidence.pptx)　[13-platform](../assets/engineering/13-platform.pptx)
 - 按需补充　[08-innovation](../assets/engineering/08-innovation.pptx)　[09-schedule](../assets/engineering/09-schedule.pptx)

@@ -56,6 +56,8 @@ COMBINED = {
     '科学问题与研究目标': ('questions', 'goals'),
     '关键科学问题与研究目标': ('questions', 'goals'),
     '研究内容与方案': ('content', 'plan'),
+    '研究内容与研究方案': ('content', 'plan'),
+    '研究内容和研究方案': ('content', 'plan'),
     '研究基础与可行性': ('basis', 'feasibility'),
     '研究基础与可行性分析': ('basis', 'feasibility'),
     '研究基础与条件': ('basis', 'conditions'),

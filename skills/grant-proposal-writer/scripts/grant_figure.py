@@ -215,7 +215,11 @@ def run(a):
     stem.parent.mkdir(parents=True,exist_ok=True)
     if not existing:
         from engineering_figure import make_ppt
-        make_ppt(files,deck,a.font,a.bold)
+        # The detailed engineering template is typeset in a Chinese serif font.
+        regular = a.font
+        if not regular and len(files) == 1 and files[0].stem == '15-route':
+            regular = 'simsun.ttc'  # choose_font falls back if unavailable
+        make_ppt(files,deck,regular,a.bold)
         counts=check_deck(deck)
     print('PowerPoint',deck,flush=True)
     digest=sha(deck)

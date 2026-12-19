@@ -4,6 +4,8 @@
 
 从[章节目录](module-map.md)选择本节。按[图在正文中的作用](figure-roles.md)选择场景与原理、内容关系、总体方案、分项方法、前期成果与条件的版式。创新和进度图仅按需补充。按正文主次查[配图库](diagram-library.md)，不限图数。
 
+工程类研究方案有明确计算或实验步骤时，按[分区技术路线图](engineering-route.md)组织。先画操作及依据，再排框和箭头。若只需总览，可选 02。
+
 ## 每次绘图都要做到
 
 1. 对照本次正文确定每幅图的唯一目的、位置、编号、题注和可用素材。空白示例不作项目成果。无需用户填写脚本或 JSON。
@@ -24,6 +26,7 @@ python scripts/grant_figure.py 摘要 --prompt 文字
 python scripts/grant_figure.py 技术路线 --approach "从命题到反例"
 python scripts/grant_figure.py 研究内容 --prompt 图文
 python scripts/grant_figure.py "研究方案（技术路线）" --prompt 绘图
+python scripts/grant_figure.py 技术路线 --figure 15-route --prompt 绘图
 python scripts/grant_figure.py 技术路线 --figure 14-fusion --prompt 绘图
 python scripts/grant_figure.py 创新点 --prompt 文字
 python scripts/grant_figure.py 三类示例 D:/work/示范

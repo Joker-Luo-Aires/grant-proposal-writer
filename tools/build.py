@@ -52,7 +52,7 @@ def article(title, body):
 def figures():
     # Template numbers are stable for links. The order in the deck follows the narrative.
     order = [10, 3, 11, 1, 2, 4, 12, 14, 5, 7, 6, 13]
-    groups = {'问题与原理': [10, 3, 11], '研究内容': [1], '总体方案': [2],
+    groups = {'问题与原理': [10, 3, 11], '研究内容': [1], '总体方案': [2, 15],
               '分项方法': [4, 12, 14, 5, 7], '前期成果与条件': [6, 13], '按需补充': [8, 9]}
     out = []
     rows = [r for r in source('diagram-library').splitlines() if re.match(r'^\| \[\d+ ', r)]
@@ -86,7 +86,7 @@ def catalog():
         c['templates'] = [dict(article(t['title'], t['text']), direction=t['direction']) for t in c['templates']]
     items['style'] = [article(*t) for t in headings('house-style') + [headings('diagram-library')[1]] +
                       [headings('module-map')[-1]] + headings('writing') + headings('composition') +
-                      headings('literature') + headings('figure-roles')]
+                      headings('literature') + headings('figure-roles') + headings('engineering-route')]
     items['how'] = [article(*t) for t in headings('figures')[1:]]
     return items
 

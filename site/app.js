@@ -148,7 +148,7 @@
     const chosen=Object.hasOwn(categories,part)?part:null;
     const filter=tab('all','常用配图',!chosen&&!selected)+Object.entries(categories).map(([id,label])=>tab(id,label,chosen===id)).join('');
     const ids=chosen ? figs.map((f,k)=>f.category===categories[chosen]?k+1:0).filter(Boolean) :
-      selected?.drawings.length ? selected.drawings.map(numberFor) : [14,4,12,2,1,10,3,11,5,7,6,13];
+      selected?.drawings.length ? selected.drawings.map(numberFor) : [15,14,4,12,2,1,10,3,11,5,7,6,13];
     const blurb=part==='optional'?'创新对照和进度图仅在需要时选用。若正文或已有图已说明关系，可以省去。':
       '先确定这幅图要解释的问题。点击预览可放大细看，章节链接可查看绘图提示词。';
     main.innerHTML='<section class="gallery-intro"><div><h1>'+(chosen?categories[chosen]:selected?esc(selected.title):'申请书配图')+'</h1><p>'+blurb+'</p>'+

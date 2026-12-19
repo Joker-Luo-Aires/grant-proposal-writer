@@ -17,6 +17,14 @@ description: "通用中文科研基金与项目申请书（本子）撰写、改
 
 默认用中文，只交付本次要求的正文或图。所有基金共用一套行文和绘图原则。资助方、地区、年度与项目类别仅用于核实相应申报要求，不据此选择语气、篇幅、层级、任务数量或图形。申请人明确要求仿照某段或某图时，针对其实际结构处理。
 
+## 先判断研究内容与方案的层级
+
+写任一栏时先读[主项、子题与篇幅](references/writing.md#研究内容与方案的层级)。优先遵守用户要求、当次提纲及原稿结构。没有指定时，整本默认安排 **3–4 个主项**，每个主要研究方向用**主项题名、一段总述、3 个带小标题的子题**展开。只给一个研究方向并说“撰写这部分”时，默认只展开这一个主项。用户只给一句话不等于要求只写一段。
+
+同时写两栏时先在内部列出共用题名，按同一层级、数量和顺序分别写研究内容与研究方案，交付前逐题核对。只写一个子题、限字缩写或局部润色时按指定范围处理。可对照[同一主项的三组内容与方案](references/paired-example.md#研究内容--分层展开)。
+
+**研究方案正文不写公式。** 总述与各子题均用文字说明变量关系、计算方法和判据，不列行内公式、独立公式或符号推导。插图内可按需使用公式，图外用文字解释。仅写正文时不为容纳公式增加插图。
+
 ## 按申请书章节选用
 
 先定位用户要写的栏目，打开表中对应文件。每节自带所需材料、可直接复制的写作提示词和可选的组织方式，有配图时同页给出绘图提示词、PPT 源文件与预览。只取本次需要的部分。问提示词时直接给对应原文，要求写作时按材料落实，不输出提示词本身。
@@ -50,6 +58,8 @@ description: "通用中文科研基金与项目申请书（本子）撰写、改
 
 - **撰写**。保留原稿层级，按本节的参考材料提取已有信息，缺少可选项时直接省略。题名和摘要应与正文一致。研究内容写要研究什么关系，方案说明怎样验证，创新点写改变什么才获得新认识。共用[行文风格](references/house-style.md)与[写作细则](references/writing.md)，按[配图用途与选用边界](references/figure-roles.md)选择构图。需要辨明栏目时看[图文分工](references/module-map.md)。只写文字时不启动制图。保留原稿图号和引图句，删除模板中没有对应插图的图号。需要范例时查[同题示范](references/paired-example.md)或[简版示例](references/example.md)。
 - **本地查阅**。在 Skill 根目录运行 `python scripts/grant_figure.py --list` 查看章节，运行 `python scripts/grant_figure.py 技术路线 --prompt 图文` 查看该节可选提示词。用 --approach 指定写法，或用 --figure 指定本节单幅图样代号，详见[调用方法](references/figures.md#调用方法)。只需复制单条时直接读章节文件。没有专用配图的章节仅按明确需求另作设计。
+- **工程技术路线图**。已有具体方法、变量和判断依据时，先读[分区技术路线图](references/engineering-route.md)并查看[示例 15 预览](assets/engineering/15-route.png)和[可编辑源图](assets/engineering/15-route.pptx)。先把关键方法画成局部原理图，再连成完整路线。只给标题和短句加箭头的纵向流程图不能代替方法图。按用户参考图和材料深度调整，简图或其他类型仍按对应章节处理。
+
 - **绘图的强制顺序**。每一幅新图、改图及进度图都先生成或修改原生可编辑 PowerPoint（.pptx），保存后由 PowerPoint 逐页导出清晰 PNG，再将导出原图按正文位置嵌入 Word（.docx）并核对题注。禁止 AI 直接生成图像，禁止把整张位图塞进 PPT 充当源图，禁止绕开 PPT 另画插图。文字、框、箭头、图表、标注分别可改，真实照片或原始证据可作独立素材保留。
 - **执行绘图**。先读 [绘图流程](references/figures.md) 和 [可编辑配图库](references/diagram-library.md)。使用 [本地入口](scripts/grant_figure.py) 或按需编写原生 PPT 对象，再从最终 PPT 导出和插图。基于原稿另存副本，缺少正文时建立带图题的 Word 配图稿。更新以最新 PPT 为准。题名、变量、箭头、编号与论证强度需一致。脚本缺少运行条件时保留已生成文件，报告具体未完成步骤，不用其他图片代替。
 
@@ -65,6 +75,6 @@ description: "通用中文科研基金与项目申请书（本子）撰写、改
 
 ## 交付
 
-短文直接给修订稿。请求文件时沿用用户的 Word、LaTeX 或 Markdown 格式和原有样式，保留模板提示、引文键、交叉引用、公式与图号，默认另存副本。只在确有缺失时附简短待补项。绘图交付可编辑 PPTX、由该文件导出的 PNG、插图版 Word，核对原生对象、可读性、术语、连接方向与 Word 分页。
+短文直接给修订稿。请求文件时沿用用户的 Word、LaTeX 或 Markdown 格式和原有样式，保留模板提示、引文键、交叉引用与图号，默认另存副本。研究方案正文中原有的公式按[方案写作细则](references/writing.md#研究方案技术路线)改写为文字，其他栏目的公式按原稿保留。只在确有缺失时附简短待补项。绘图交付可编辑 PPTX、由该文件导出的 PNG、插图版 Word，核对原生对象、可读性、术语、连接方向与 Word 分页。
 
 方法参考了本地 `researchwrite` 的材料边界、[Zenine 的 nsfc-writing](https://github.com/Zenine/nsfc-writing)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，科学问题与章节的组织方式经改写）、[ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) 的分节方法、[nsfc-write](https://github.com/njzjz/nsfc-agent-skills/blob/master/nsfc-write/SKILL.md) 的提纲组织与 [nsfc-figure](https://github.com/njzjz/nsfc-agent-skills) 的可编辑图示思路。脚本独立编写。这些来源无需随申请材料输出。
