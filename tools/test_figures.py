@@ -39,6 +39,39 @@ class FigureTests(unittest.TestCase):
         for arrow in page['arrows']:
             self.assertAlmostEqual(arrow['head_fraction'], .4, places=3)
 
+    def test_route_prompts(self):
+        from chapters import chapters, select
+        plan = select(chapters(), 'plan')
+        self.assertTrue(plan['drawings'])
+        for item in plan['drawings']:
+            self.assertIn('不得有演讲者备注', item['text'])
+
+    def test_route_speaker_notes(self):
+        from figure_audit import has_note_pages, notes_free_copy, require_no_notes
+        from zipfile import ZipFile
+        source = self.root / 'input.pptx'
+        dest = self.root / 'output.pptx'
+        require_no_notes(self.deck)
+        deck = Presentation(self.deck)
+        extra = deck.slides.add_slide(deck.slide_layouts[6])
+        extra._element.set('show', '0')
+        extra.notes_slide.notes_text_frame.text = 'speaker-private'
+        deck.save(source)
+        original = sha(source)
+        self.assertTrue(has_note_pages(source))
+        with self.assertRaisesRegex(ValueError, '演讲者备注'):
+            require_no_notes(source)
+        notes_free_copy(source, dest)
+        require_no_notes(dest)
+        self.assertEqual(original, sha(source))
+        self.assertEqual(len(Presentation(dest).slides), 2)
+        self.assertEqual(inspect_slides(source), inspect_slides(dest))
+        with ZipFile(dest) as cleaned:
+            self.assertFalse(any(n.startswith(('ppt/notesSlides/', 'ppt/notesMasters/'))
+                                 for n in cleaned.namelist()))
+        with self.assertRaises(FileExistsError):
+            notes_free_copy(source, dest)
+
     def test_route_equations(self):
         from office_math import NS
         from zipfile import ZipFile

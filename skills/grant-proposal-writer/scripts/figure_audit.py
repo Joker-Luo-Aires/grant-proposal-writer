@@ -18,6 +18,41 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def has_note_pages(deck):
+    # Check the package, including orphan notes. Reading slide.notes_slide
+    # would itself create an empty notes page on slides without one.
+    from zipfile import ZipFile
+    with ZipFile(deck) as package:
+        return any(n.lower().startswith('ppt/notesslides/') and n.lower().endswith('.xml')
+                   for n in package.namelist())
+
+
+def require_no_notes(deck):
+    if has_note_pages(deck):
+        raise ValueError('技术路线图不得有演讲者备注，请另存无备注版本并重新导出。')
+
+
+def notes_free_copy(source, destination):
+    """Detach the notes pages and notes master from a working copy only."""
+    from io import BytesIO
+    from pptx import Presentation
+    from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+    from pptx.oxml.ns import qn
+    presentation = Presentation(source)
+    for part, kind in [(s.part, RT.NOTES_SLIDE) for s in presentation.slides] + [
+            (presentation.part, RT.NOTES_MASTER)]:
+        for rel in list(part.rels.values()):
+            if rel.reltype == kind:
+                part.drop_rel(rel.rId)
+    for node in presentation._element.findall(qn('p:notesMasterIdLst')):
+        presentation._element.remove(node)
+    buf = BytesIO()
+    presentation.save(buf)
+    require_no_notes(buf)
+    with destination.open('xb') as out:
+        out.write(buf.getvalue())
+
+
 def inspect_slides(deck):
     from pptx import Presentation
     from pptx.enum.shapes import MSO_SHAPE as S, MSO_SHAPE_TYPE as T
@@ -163,6 +198,8 @@ def verify(log, deck=None, preview=None):
     docx = log.parent / record['docx']
     if sha(deck) != record['source_sha256'] or sha(docx) != record['docx_sha256']:
         raise ValueError('PPTX 或 Word 已变更，请重新导出并核对')
+    if record.get('route'):
+        require_no_notes(deck)
     pages = inspect_slides(deck)
     slides = record['slides']
     if len(slides) != len(pages):

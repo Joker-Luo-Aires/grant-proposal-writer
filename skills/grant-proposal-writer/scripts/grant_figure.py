@@ -1,6 +1,7 @@
 """按申请书章节查提示词和可选写法。制图时由可编辑 PPTX 导出 PNG，再将 PNG 嵌入 Word。"""
 import argparse
 from figure_audit import inspect_slides, sha, validate_sources, verify
+from figure_audit import has_note_pages, notes_free_copy, require_no_notes
 import io
 import json
 from pathlib import Path
@@ -246,6 +247,15 @@ def run(a):
         from engineering_figure import make_ppt
         make_ppt(files,deck,a.font,a.bold,draft=a.draft_only)
         counts=check_deck(deck)
+    route = a.route or src == '三类示例' or (chapter is not None and chapter['id'] == 'plan')
+    route = route or '技术路线' in source.stem or '技术路线' in stem.name
+    if route:
+        if existing and has_note_pages(deck):
+            clean = path('.pptx')
+            notes_free_copy(deck, clean)
+            deck = clean
+            counts = check_deck(deck)
+        require_no_notes(deck)
     audit=inspect_slides(deck)
     if a.draft_only:
         print('初稿已保存，图位待核实、选图和复查。',deck)
@@ -281,7 +291,7 @@ def run(a):
         if any(b'\xe3\x80\x80' in z.read(name) for name in z.namelist()
                if name.startswith('word/') and name.endswith('.xml')):
             print('Word 含全角空格，请核对正文、表格、页眉页脚和题注，保留未经授权的原稿内容。')
-    record=dict(pptx=deck.name,source_sha256=digest,renderer='Microsoft PowerPoint Slide.Export',
+    record=dict(pptx=deck.name,route=route,source_sha256=digest,renderer='Microsoft PowerPoint Slide.Export',
         sources=credits,
         slides=[dict(slide=i+1,objects=n,png=p.name,sha256=sha(p),word=changes[i],**audit[i])
                 for i,(n,p) in enumerate(zip(counts,pngs))],docx=doc.name,docx_sha256=sha(doc))
@@ -302,6 +312,7 @@ if __name__=='__main__':
     ap.add_argument('--word',type=Path,help='含 [[图1]] 等独立占位段落的副本，或此前生成的 Word')
     ap.add_argument('--caption',action='append',help='含图号的完整题注，按每页顺序重复传入')
     ap.add_argument('--keep-captions',action='store_true',help='沿用已有题注')
+    ap.add_argument('--route',action='store_true',help='技术路线 PPTX 或 JSON，交付副本不带演讲者备注')
     ap.add_argument('--draft-only',action='store_true',help='只生成原生 PPTX 初稿，图片位留给检索筛选后的科研插图')
     ap.add_argument('--sources',type=Path,help='图片来源 JSON 数组，按页码和 PPT 图片对象名对应')
     ap.add_argument('--proofs',type=Path,help='生成缩略、栏宽、灰度、低饱和预览的工作目录')
