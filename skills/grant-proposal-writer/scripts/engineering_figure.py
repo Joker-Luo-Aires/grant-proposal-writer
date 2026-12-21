@@ -12,6 +12,7 @@ from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 import layout as lay
 from figure_audit import RELATION, IMAGE_SLOT
+from office_math import apply_math
 
 def rgb(c):
     return RGBColor.from_string(c.lstrip('#').upper())
@@ -114,6 +115,9 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                 raise ValueError(f'Point outside canvas: {key} ({x}, {y})')
             return Pt(mx+x*sx),Pt(my+y*sy)
         labels=d['text']
+        equations=d.get('equations', {})
+        if set(equations)-set(labels):
+            raise ValueError('Equation must target an existing label')
         relations=relation_names(d)
         credits={item['object']:item for item in d.get('credits',[])}
 
@@ -269,6 +273,8 @@ def make_ppt(specs,dest,regular=None,bold=None,*,draft=False):
                 ea=parse_xml(f'<a:ea {nsdecls("a")}/>')
                 ea.set('typeface',lay.FONT[2])
                 rpr.append(ea)
+            if key in equations:
+                apply_math(sh,equations[key])
         finish_group()
         # Optional second level for moving an entire stage in the selection pane.
         for title, names in d.get('stages',{}).items():

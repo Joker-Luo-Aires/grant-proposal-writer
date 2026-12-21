@@ -10,6 +10,10 @@ IMAGE_SLOT = '预留科研图位：'
 BIBLIOGRAPHY = re.compile(r'doi\.org/|\bdoi\s*[:：]?\s*10\.|creativecommons\.org/|\bCC BY\b|©\s*\d{4}',re.I)
 
 
+CITATION_NUMBER = re.compile(r'[\[【［]\s*\d+(?:\s*[-–—~～,，、;；]\s*\d+)*\s*[\]】］]')
+MATH_TEXT = re.compile(r'[=≠≤≥∥∈∑√×−Α-Ωα-ω₀-₉⁰¹²³⁴-⁹\U0001D400-\U0001D7FF]|(?<![A-Za-z])[a-zA-Z](?![A-Za-z])')
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -30,10 +34,17 @@ def inspect_slides(deck):
                 tagged.append((shape.name,description[len(RELATION):]))
             if description.startswith(IMAGE_SLOT) and shape.shape_type != T.PICTURE:
                 page['warnings'].append('未替换的科研图位 '+shape.name)
-            if shape.has_text_frame and shape.text.strip():
-                labels.setdefault(shape.name,[]).append(shape.text.strip())
-                if BIBLIOGRAPHY.search(shape.text):
-                    page['warnings'].append('疑似图内引用，请检查图底并将出处移入清单 '+shape.name)
+            if shape.has_text_frame:
+                math = shape._element.xpath('./p:txBody//*[local-name()="oMath"]')
+                if math:
+                    page['equations'].append(dict(object=shape.name, count=len(math)))
+                visible = ''.join(shape._element.xpath('./p:txBody//*[local-name()="t"]/text()'))
+                if visible.strip():
+                    labels.setdefault(shape.name,[]).append(visible.strip())
+                if BIBLIOGRAPHY.search(visible) or CITATION_NUMBER.search(visible):
+                    page['warnings'].append('疑似图内引用，检查全图并将出处移入清单 '+shape.name)
+                if MATH_TEXT.search(shape.text) or shape._element.xpath('./p:txBody/a:p/a:r/a:rPr[@baseline and @baseline!="0"]'):
+                    page['warnings'].append('检查普通文本中的数学符号，技术路线图须用原生公式 '+shape.name)
             if shape.shape_type == T.GROUP:
                 page['groups'].append(shape.name)
                 visit(shape.shapes, groups + (shape.name,))
@@ -66,7 +77,7 @@ def inspect_slides(deck):
                                            breadth_pt=round(breadth / 12700, 2)))
 
     for i, slide in enumerate(Presentation(deck).slides, 1):
-        page = dict(pictures=[], groups=[], arrows=[], warnings=[])
+        page = dict(pictures=[], groups=[], arrows=[], equations=[], warnings=[])
         tagged, labels = [], {}
         visit(slide.shapes)
         page['relations'] = []

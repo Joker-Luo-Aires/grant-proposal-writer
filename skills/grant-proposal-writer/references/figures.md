@@ -14,6 +14,18 @@
 4. 将同一批 PNG 居中等比嵌入 Word 副本的相应正文与题注之间，保留题注域和交叉引用，图与题同页，避免重复编号。无原稿则建立带题注的 Word 配图稿。用普通空格或段落格式排题注。只写文字时无需制图。
 5. 按[成图复查](figure-review.md)对照实际 PPT、高清 PNG、缩略图、灰度、低饱和与 Word 页面。查内容与素材、视觉重点、布局和每条箭头。发现问题主动修正、重新导出并更新副本，直至通过或如实报告剩余问题。逐页核对 PPTX、PNG、Word 嵌入字节和图片来源清单并一起交付。
 
+## 技术路线图的公式录入
+
+技术路线图的整个可见画布不出现文献引用标号，包括图内标签、角标、箭头、图例和图底。图源与许可放到随附清单或 PPT 备注。图中所有公式和数学符号均用 PowerPoint 公式编辑器生成可编辑的 Office Math（OMML）对象，包括行内单个变量、希腊字母、坐标及上下标。禁止用普通文本、字体样式、手调基线或公式截图代替。 重新打开后按[成图复查](figure-review.md#技术路线图的引用与公式)逐一确认。只修改插图时保留用户正文原有的公式和编号。
+
+布局 JSON 的 text 提供排版原文。在同级 equations 中按文字键填写一个或多个片段，match 必须在对应对象的同一行唯一匹配。每个片段会替换为原生公式。示例见 [15-route](../assets/engineering/15-route.json)。以下为一段完整的字段示例。
+
+```json
+{"text":{"label":"距离 d","law":"速率 v = s/t"},"equations":{"label":[{"match":"d","math":"d"}],"law":[{"match":"v = s/t","math":["v","=",{"frac":["s","t"]}]}]}}
+```
+
+math 的字符串表示数学字符，数组依次拼接。plain 表示正体。sub、sup、subsup 分别接受底数与下标、底数与上标、底数与下标及上标。frac 取分子、分母，under 取算子、下方条件，norm 取一个操作数。支持嵌套。可用 scale 微调公式相对字号。改写文字须同时更新匹配项，勿用普通文本填补匹配失败的公式。超出脚本能力时改用桌面 PowerPoint 的“插入公式”功能，保留可编辑结构后再导出。
+
 ## 调用方法
 
 将路径替换为实际位置。默认使用当前 Windows 本机 PowerPoint、PowerShell、Python 3.10+，依赖 python-pptx、python-docx、Pillow。脚本为 [grant_figure.py](../scripts/grant_figure.py)。PowerShell 优先使用 pwsh。只处理本地可信文件。不要修改系统执行策略。未装 PowerPoint 或脚本无法调用时，保留 PPT，在可用的桌面 PowerPoint 中逐页导出后用相同方式嵌入 Word。若依然不能完成，明确指出未完成环节，不得用 AI 生图或独立画图补位。

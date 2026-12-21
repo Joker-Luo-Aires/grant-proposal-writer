@@ -39,6 +39,33 @@ class FigureTests(unittest.TestCase):
         for arrow in page['arrows']:
             self.assertAlmostEqual(arrow['head_fraction'], .4, places=3)
 
+    def test_route_equations(self):
+        from office_math import NS
+        from zipfile import ZipFile
+        from xml.etree import ElementTree
+        for key in ('02-plan', '04-principle', '05-contrast', '12-window',
+                    '14-fusion', '15-route', '16-literature'):
+            spec = ASSETS / (key+'.json')
+            output = self.root / (key+'.pptx')
+            make_ppt([spec], output)
+            wanted = sum(map(len, json.loads(spec.read_text('utf8'))['equations'].values()))
+            self.assertGreater(wanted, 0)
+            for path in [output, spec.with_suffix('.pptx')]:
+                with ZipFile(path) as archive:
+                    slide = ElementTree.fromstring(archive.read('ppt/slides/slide1.xml'))
+                self.assertEqual(len(slide.findall('.//a14:m/m:oMath', NS)), wanted)
+                self.assertFalse(inspect_slides(path)[0]['warnings'], key)
+        # Check citations away from the footer and an inline variable in regular text.
+        prs = Presentation()
+        slide = prs.slides.add_slide(prs.slide_layouts[6])
+        for n, label in enumerate(['结构图 [1]', '模块［2，3］', '测点【4–6】', '变量 z']):
+            slide.shapes.add_textbox(0,Pt(n*40),Pt(220),Pt(30)).text = label
+        path = self.root / 'marked.pptx'
+        prs.save(path)
+        page, = inspect_slides(path)
+        self.assertEqual(sum('引用' in x for x in page['warnings']), 3)
+        self.assertTrue(any('数学符号' in x for x in page['warnings']))
+
     def test_paper_panels(self):
         deck = ASSETS / '16-literature.pptx'
         spec = json.loads(deck.with_suffix('.json').read_text(encoding='utf8'))
